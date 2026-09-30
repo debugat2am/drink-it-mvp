@@ -1,0 +1,355 @@
+import React, { useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { 
+  Search, 
+  SlidersHorizontal, 
+  X, 
+  RotateCcw, 
+  Sparkles, 
+  Filter 
+} from 'lucide-react';
+import { PRODUCTS } from '../data/products';
+import { CATEGORIES } from '../data/categories';
+import { OCCASIONS } from '../utils/recommendations';
+import ProductCard from '../components/ProductCard';
+
+export default function Explore() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Read initial query params
+  const categoryParam = searchParams.get('category') || 'all';
+  const searchParam = searchParams.get('search') || '';
+  const moodParam = searchParams.get('mood') || 'all';
+  const initialFilter = searchParams.get('filter') || 'all';
+
+  // State
+  const [searchQuery, setSearchQuery] = useState(searchParam);
+  const [selectedCategory, setSelectedCategory] = useState(categoryParam);
+  const [selectedMood, setSelectedMood] = useState(moodParam);
+  const [selectedRating, setSelectedRating] = useState('all'); // 'all', '4.5', '4.7'
+  const [maxDeliveryTime, setMaxDeliveryTime] = useState('all'); // 'all', '12', '15'
+  const [maxPrice, setMaxPrice] = useState(250); // Slider up to 250
+  const [sortBy, setSortBy] = useState('recommended'); // 'recommended', 'price-asc', 'price-desc', 'rating', 'fastest'
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+
+  // Filtering & Sorting logic
+  const filteredProducts = useMemo(() => {
+    return PRODUCTS.filter((product) => {
+      // 1. Text Search matching
+      if (searchQuery.trim()) {
+        const query = searchQuery.toLowerCase().trim();
+        const matchesName = product.name.toLowerCase().includes(query);
+        const matchesStore = product.store.toLowerCase().includes(query);
+        const matchesDesc = product.description.toLowerCase().includes(query);
+        const matchesTags = product.tags.some((t) => t.toLowerCase().includes(query));
+        if (!matchesName && !matchesStore && !matchesDesc && !matchesTags) return false;
+      }
+
+      // 2. Category filter
+      if (selectedCategory !== 'all') {
+        if (product.category !== selectedCategory) return false;
+      }
+
+      // 3. Mood / Occasion filter
+      if (selectedMood !== 'all') {
+        if (!product.occasions || !product.occasions.includes(selectedMood)) return false;
+      }
+
+      // 4. Bestseller URL tag filter
+      if (initialFilter === 'bestseller') {
+        if (!product.tags || !product.tags.includes('Bestseller')) return false;
+      }
+
+      // 5. Rating filter
+      if (selectedRating !== 'all') {
+        const minRating = parseFloat(selectedRating);
+        if (product.rating < minRating) return false;
+      }
+
+      // 6. Delivery time filter
+      if (maxDeliveryTime !== 'all') {
+        const maxTime = parseInt(maxDeliveryTime, 10);
+        if (product.deliveryTime > maxTime) return false;
+      }
+
+      // 7. Max price filter
+      if (product.price > maxPrice) return false;
+
+      return true;
+    }).sort((a, b) => {
+      if (sortBy === 'price-asc') return a.price - b.price;
+      if (sortBy === 'price-desc') return b.price - a.price;
+      if (sortBy === 'rating') return b.rating - a.rating;
+      if (sortBy === 'fastest') return a.deliveryTime - b.deliveryTime;
+      // Default: recommended / popularity
+      return b.reviews - a.reviews;
+    });
+  }, [searchQuery, selectedCategory, selectedMood, selectedRating, maxDeliveryTime, maxPrice, sortBy, initialFilter]);
+
+  const resetAllFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setSelectedMood('all');
+    setSelectedRating('all');
+    setMaxDeliveryTime('all');
+    setMaxPrice(250);
+    setSortBy('recommended');
+    setSearchParams({});
+  };
+
+  const hasActiveFilters = 
+    searchQuery !== '' || 
+    selectedCategory !== 'all' || 
+    selectedMood !== 'all' || 
+    selectedRating !== 'all' || 
+    maxDeliveryTime !== 'all' || 
+    maxPrice < 250 || 
+    sortBy !== 'recommended';
+
+  return (
+    <div className="explore-page">
+      <div className="container">
+        
+        {/* Page Top Header */}
+        <div className="explore-header-row">
+          <div>
+            <h1 className="page-main-heading">Explore Beverages</h1>
+            <p className="page-sub-heading">
+              Browse 20+ craft coffees, shakes, fresh juices, and coolers dispatched from nearby partner cafés.
+            </p>
+          </div>
+
+          {/* Search Box on Header */}
+          <div className="explore-search-container">
+            <Search size={18} color="#94A3B8" />
+            <input 
+              type="text" 
+              placeholder="Search drinks, ingredients, or cafés..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="explore-search-input"
+              id="explore-search-input"
+            />
+            {searchQuery && (
+              <button 
+                className="explore-search-clear" 
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+              >
+                <X size={15} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Category Horizontal Quick-Filter Chips */}
+        <div className="category-chips-scroller">
+          <button 
+            className={`cat-chip-btn ${selectedCategory === 'all' ? 'active' : ''}`}
+            onClick={() => setSelectedCategory('all')}
+          >
+            All Drinks ({PRODUCTS.length})
+          </button>
+          {CATEGORIES.filter((c) => !c.isRegulated).map((cat) => (
+            <button 
+              key={cat.id}
+              className={`cat-chip-btn ${selectedCategory === cat.id ? 'active' : ''}`}
+              onClick={() => setSelectedCategory(cat.id)}
+            >
+              {cat.name}
+            </button>
+          ))}
+        </div>
+
+        {/* Main Catalog Layout: Sidebar Filters + Products Grid */}
+        <div className="catalog-layout">
+          
+          {/* Desktop Filter Sidebar */}
+          <aside className={`filters-sidebar ${isMobileFilterOpen ? 'mobile-visible' : ''}`}>
+            <div className="filters-sidebar-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <SlidersHorizontal size={18} color="#FF5722" />
+                <h3 className="filters-sidebar-title">Filters</h3>
+              </div>
+              
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                {hasActiveFilters && (
+                  <button className="reset-filter-btn" onClick={resetAllFilters}>
+                    <RotateCcw size={12} />
+                    Reset
+                  </button>
+                )}
+                <button 
+                  className="hide-on-desktop modal-close-btn"
+                  onClick={() => setIsMobileFilterOpen(false)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            {/* Filter Group: Occasion / Mood */}
+            <div className="filter-group">
+              <label className="filter-group-label">Craving / Occasion</label>
+              <select 
+                value={selectedMood} 
+                onChange={(e) => setSelectedMood(e.target.value)}
+                className="filter-select"
+                id="filter-mood-select"
+              >
+                <option value="all">Any Occasion / Mood</option>
+                {OCCASIONS.map((occ) => (
+                  <option key={occ.id} value={occ.id}>
+                    {occ.emoji} {occ.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Filter Group: Maximum Price Slider */}
+            <div className="filter-group">
+              <div className="filter-label-row">
+                <label className="filter-group-label">Max Price</label>
+                <span className="filter-value-badge">₹{maxPrice}</span>
+              </div>
+              <input 
+                type="range" 
+                min="60" 
+                max="250" 
+                step="10"
+                value={maxPrice} 
+                onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
+                className="filter-range-input"
+                id="filter-price-range"
+              />
+              <div className="range-bounds-row">
+                <span>₹60</span>
+                <span>₹150</span>
+                <span>₹250</span>
+              </div>
+            </div>
+
+            {/* Filter Group: Rating */}
+            <div className="filter-group">
+              <label className="filter-group-label">Minimum Rating</label>
+              <div className="filter-pill-grid">
+                {[
+                  { id: 'all', label: 'All' },
+                  { id: '4.5', label: '4.5★+' },
+                  { id: '4.8', label: '4.8★+' }
+                ].map((item) => (
+                  <button 
+                    key={item.id}
+                    className={`filter-pill-btn ${selectedRating === item.id ? 'active' : ''}`}
+                    onClick={() => setSelectedRating(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Filter Group: Delivery Speed */}
+            <div className="filter-group">
+              <label className="filter-group-label">Fastest Delivery</label>
+              <div className="filter-pill-grid">
+                {[
+                  { id: 'all', label: 'Any speed' },
+                  { id: '12', label: '≤ 12 mins' },
+                  { id: '15', label: '≤ 15 mins' }
+                ].map((item) => (
+                  <button 
+                    key={item.id}
+                    className={`filter-pill-btn ${maxDeliveryTime === item.id ? 'active' : ''}`}
+                    onClick={() => setMaxDeliveryTime(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Thermal Delivery Note */}
+            <div className="sidebar-info-card">
+              <Sparkles size={16} color="#FF9800" />
+              <div>
+                <strong>Insulated Thermal Pods</strong>
+                <p>Every beverage is packed in a temperature-controlled seal to prevent warming or spills.</p>
+              </div>
+            </div>
+
+          </aside>
+
+          {/* Products Content Area */}
+          <main className="catalog-products-col">
+            
+            {/* Control Bar: Result Count + Mobile Filter Button + Sort Select */}
+            <div className="catalog-controls-bar">
+              <div className="results-count-text">
+                Showing <strong>{filteredProducts.length}</strong> {filteredProducts.length === 1 ? 'beverage' : 'beverages'}
+                {selectedCategory !== 'all' && (
+                  <span className="results-filter-tag">in {selectedCategory}</span>
+                )}
+                {selectedMood !== 'all' && (
+                  <span className="results-filter-tag">for {selectedMood}</span>
+                )}
+              </div>
+
+              <div className="controls-right-actions">
+                {/* Mobile Filter Toggle */}
+                <button 
+                  className="btn btn-secondary btn-sm hide-on-desktop mobile-filter-trigger"
+                  onClick={() => setIsMobileFilterOpen(true)}
+                  aria-label="Open filter settings"
+                >
+                  <Filter size={14} />
+                  <span>Filters {hasActiveFilters && '•'}</span>
+                </button>
+
+                {/* Sort Dropdown */}
+                <div className="sort-dropdown-wrapper">
+                  <label htmlFor="catalog-sort" className="sort-label hide-on-mobile">Sort by:</label>
+                  <select 
+                    id="catalog-sort"
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    className="sort-select"
+                  >
+                    <option value="recommended">Recommended (Most Popular)</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating">Top Rated (Stars)</option>
+                    <option value="fastest">Fastest Delivery (Mins)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* Products Grid */}
+            {filteredProducts.length > 0 ? (
+              <div className="products-grid">
+                {filteredProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <div className="catalog-empty-card">
+                <div className="empty-catalog-icon">🔍</div>
+                <h3>No beverages matched your filters</h3>
+                <p>
+                  Try clearing your search term, adjusting your price slider, or selecting "All Drinks".
+                </p>
+                <button className="btn btn-primary" onClick={resetAllFilters}>
+                  Clear All Filters
+                </button>
+              </div>
+            )}
+
+          </main>
+
+        </div>
+
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,114 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Coffee, Heart, ShieldAlert, Sparkles, MapPin, ExternalLink } from 'lucide-react';
+
+export default function Footer() {
+  return (
+    <footer className="footer-wrapper">
+      <div className="container">
+        
+        {/* Startup Differentiation Banner */}
+        <div className="footer-callout-card">
+          <div className="callout-content">
+            <span className="callout-tag">Beverage-First Quick-Commerce</span>
+            <h3 className="callout-title">Not just groceries. Engineered for the perfect drink experience.</h3>
+            <p className="callout-text">
+              Drink It solves the temperature-leakage, flat soda, and lukewarm latte problem with insulated thermal delivery pods and direct café partnerships.
+            </p>
+          </div>
+          <div className="callout-badges">
+            <div className="callout-pill">☕ Partnered with Local Cafés</div>
+            <div className="callout-pill">❄️ 100% Thermal Insulated Delivery</div>
+            <div className="callout-pill">⚡ ~10–20 min Prototype Speed</div>
+          </div>
+        </div>
+
+        {/* Main Footer Links Grid */}
+        <div className="footer-grid">
+          
+          {/* Brand Col */}
+          <div className="footer-col brand-col">
+            <div className="brand-logo" style={{ marginBottom: '12px' }}>
+              <div className="brand-icon-wrapper">
+                <Coffee size={20} className="brand-cup-icon" />
+              </div>
+              <div className="brand-text-col">
+                <div className="brand-title">Drink<span className="brand-title-accent">It</span></div>
+                <span className="brand-tagline">Your Craving. Delivered.</span>
+              </div>
+            </div>
+            <p className="footer-desc">
+              Beverage-first quick-commerce platform delivering coffee, teas, juices, shakes, and coolers when you need them most.
+            </p>
+            <div className="footer-startup-note">
+              <Sparkles size={14} color="#FF9800" />
+              <span>Developed for <strong>FFE Entrepreneurship Program 2026</strong> (Assignment 3 MVP)</span>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div className="footer-col">
+            <h4 className="footer-heading">Platform</h4>
+            <ul className="footer-links">
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/explore">Explore Drinks</Link></li>
+              <li><Link to="/favorites">Saved Favorites</Link></li>
+              <li><Link to="/orders">My Orders (Mock)</Link></li>
+              <li><Link to="/cart">Cart & Checkout</Link></li>
+            </ul>
+          </div>
+
+          {/* Categories */}
+          <div className="footer-col">
+            <h4 className="footer-heading">Popular Categories</h4>
+            <ul className="footer-links">
+              <li><Link to="/explore?category=coffee">Specialty Coffee</Link></li>
+              <li><Link to="/explore?category=shakes">Gourmet Shakes</Link></li>
+              <li><Link to="/explore?category=juices">Cold Pressed Juices</Link></li>
+              <li><Link to="/explore?category=energy-drinks">Energy Boosters</Link></li>
+              <li><Link to="/explore?category=mocktails">Craft Mocktails</Link></li>
+            </ul>
+          </div>
+
+          {/* About / Startup Info */}
+          <div className="footer-col">
+            <h4 className="footer-heading">Entrepreneurship</h4>
+            <ul className="footer-links">
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#why-drinkit">Startup Differentiation</a></li>
+              <li><a href="#pitch-highlights">FFE Pitch Highlights</a></li>
+              <li><a href="#future-scope">Future Roadmap 2026</a></li>
+              <li><span style={{ fontSize: '0.82rem', color: '#94A3B8' }}>Contact: student.founder@drinkit.demo</span></li>
+            </ul>
+          </div>
+
+        </div>
+
+        {/* Regulated Policy & Legal Disclaimer */}
+        <div className="footer-disclaimer-box">
+          <ShieldAlert size={18} color="#F59E0B" style={{ flexShrink: 0, marginTop: '2px' }} />
+          <div className="disclaimer-text">
+            <strong>Prototype & Regulatory Notice:</strong> Drink It is an academic MVP prototype created for the FFE Entrepreneurship Program 2026. 
+            All orders, transactions, stores, and delivery times are mock simulations for demonstration purposes. 
+            Craft and adult beverages are shown strictly as a future regulated category concept, available only where legally permitted and through licensed partners. No actual alcohol sales or deliveries occur on this platform.
+          </div>
+        </div>
+
+        {/* Bottom copyright bar */}
+        <div className="footer-bottom-bar">
+          <div>
+            © {new Date().getFullYear()} Drink It MVP. Built with passion for FFE Entrepreneurship Program 2026.
+          </div>
+          <div className="footer-mini-links">
+            <span>Prototype</span>
+            <span>•</span>
+            <span>Student Entrepreneurship</span>
+            <span>•</span>
+            <span>Zero Real Payments</span>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  );
+}
