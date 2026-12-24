@@ -83,6 +83,7 @@ export default function Home() {
                     onChange={(e) => setHeroSearch(e.target.value)}
                     className="hero-search-input"
                     id="hero-search-input"
+                    aria-label="Search drinks"
                   />
                 </div>
                 <button type="submit" className="btn btn-primary hero-search-btn" id="hero-search-submit">
