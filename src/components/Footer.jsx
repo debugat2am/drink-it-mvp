@@ -113,7 +113,12 @@ export default function Footer() {
           Red Bull photo by <a href="https://commons.wikimedia.org/wiki/File:Red_Bull_Energy_Drink,_Dongguan,_China_1_May_2024.jpg" target="_blank" rel="noreferrer">メイド理世</a>,{' '}
           <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.{' '}
           Coconut water photo by <a href="https://commons.wikimedia.org/wiki/File:Buko_drink_(Philippines).jpg" target="_blank" rel="noreferrer">Sean Bonus</a>,{' '}
-          <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>. Both resized.
+          <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>.{' '}
+          Masala chai photo by <a href="https://commons.wikimedia.org/wiki/File:Masala_Tea_-_2.jpg" target="_blank" rel="noreferrer">Sarkar Sayantan</a>,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.{' '}
+          Blue fizz photo by <a href="https://commons.wikimedia.org/wiki/File:Blue_Lagoon,_Le_Splendid_DAX_(_FRANCE_).jpg" target="_blank" rel="noreferrer">Le splendid</a>,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.{' '}
+          All resized; the last two are also cropped.
         </p>
 
       </div>

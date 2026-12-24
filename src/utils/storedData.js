@@ -1,7 +1,7 @@
 import { PRODUCTS } from '../data/products';
 import { LOCATIONS } from '../data/locations';
 import { findCoupon } from '../data/coupons';
-import { createCartItem, isHot } from './cartItems';
+import { addCartItem, createCartItem, isHot } from './cartItems';
 
 export const ORDER_STAGES = ['Order Confirmed', 'Preparing', 'Picked Up', 'On the Way', 'Delivered'];
 
@@ -26,17 +26,13 @@ function parseOptions(options, product) {
 
 export function parseCart(value) {
   if (!Array.isArray(value)) return null;
-  const items = new Map();
-  value.forEach((saved) => {
+  return value.reduce((cart, saved) => {
     const product = findProduct(saved?.product?.id);
-    if (!product || !isQuantity(saved.quantity)) return;
+    if (!product || !isQuantity(saved.quantity)) return cart;
     const unitPrice = isPrice(saved.unitPrice) ? saved.unitPrice : undefined;
-    const item = createCartItem(product, saved.quantity, parseOptions(saved.options, product), unitPrice);
-    // Hot drinks saved with different ice options are now the same item
-    const existing = items.get(item.id);
-    items.set(item.id, existing ? { ...existing, quantity: existing.quantity + item.quantity } : item);
-  });
-  return [...items.values()];
+    // Also merges hot drinks saved with different ice options, and applies the quantity limit
+    return addCartItem(cart, createCartItem(product, saved.quantity, parseOptions(saved.options, product), unitPrice));
+  }, []);
 }
 
 function parseOrderItem(saved) {

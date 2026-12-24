@@ -8,15 +8,14 @@ import {
   Repeat
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import ImageWithFallback from '../components/ImageWithFallback';
 
 export default function Orders() {
   const navigate = useNavigate();
-  const { orders, addToCart, setIsCartDrawerOpen } = useCart();
+  const { orders, reorder, setIsCartDrawerOpen } = useCart();
 
   const handleReorder = (order) => {
-    order.items.forEach((item) => {
-      addToCart(item.product, item.quantity, item.options, item.unitPrice);
-    });
+    reorder(order);
     setIsCartDrawerOpen(true);
   };
 
@@ -90,7 +89,7 @@ export default function Orders() {
                     <div className="order-history-thumbs">
                       {order.items.slice(0, 4).map((it, idx) => (
                         <div key={idx} className="order-thumb-wrapper" title={`${it.quantity}x ${it.product.name}`}>
-                          <img src={it.product.image} alt={it.product.name} className="order-mini-thumb" />
+                          <ImageWithFallback src={it.product.image} alt={it.product.name} className="order-mini-thumb" />
                           <span className="order-thumb-qty">{it.quantity}</span>
                         </div>
                       ))}

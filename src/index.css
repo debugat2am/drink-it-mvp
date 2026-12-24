@@ -95,6 +95,30 @@ input, select, textarea {
   font-size: 1rem;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Buttons that look like cards or rows use the page's own text style */
+.category-card,
+.location-card-item,
+.hero-location-preview,
+.mobile-location-row {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.img-fallback {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFE4E6;
+  font-size: 1.4rem;
+}
+
 /* Prototype Banner */
 .prototype-top-banner {
   background: linear-gradient(90deg, #1E1B4B 0%, #312E81 50%, #4338CA 100%);
@@ -651,6 +675,7 @@ input, select, textarea {
 }
 
 .mobile-location-row {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -903,6 +928,10 @@ input, select, textarea {
   height: 380px;
   border-radius: var(--radius-lg);
   overflow: hidden;
+}
+
+.hero-main-drink-img.img-fallback {
+  font-size: 5rem;
 }
 
 .hero-main-drink-img {
@@ -1188,6 +1217,8 @@ input, select, textarea {
 }
 
 .cat-name {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-main);
@@ -2528,6 +2559,7 @@ input, select, textarea {
 }
 
 .loc-partner-preview {
+  display: block;
   font-size: 0.72rem;
   color: #94A3B8;
 }

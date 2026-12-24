@@ -4,7 +4,14 @@ import { LOCATIONS } from '../data/locations';
 import { PRODUCTS } from '../data/products';
 import { findCoupon } from '../data/coupons';
 import { useStoredState } from '../hooks/useStoredState';
-import { FREE_DELIVERY_THRESHOLD, createCartItem, getLineTotal } from '../utils/cartItems';
+import {
+  addCartItem,
+  createCartItem,
+  FREE_DELIVERY_THRESHOLD,
+  getDrinkQuantity,
+  getLineTotal,
+  MAX_PER_DRINK
+} from '../utils/cartItems';
 import {
   ORDER_STAGES,
   parseCart,
@@ -88,23 +95,32 @@ export function CartProvider({ children }) {
   };
 
   const addToCart = (product, quantity = 1, options = {}, unitPrice) => {
-    setCart((prev) => {
-      const newItem = createCartItem(product, quantity, options, unitPrice);
-      if (prev.some((item) => item.id === newItem.id)) {
-        return prev.map((item) =>
-          item.id === newItem.id ? { ...item, quantity: item.quantity + quantity } : item
-        );
-      }
-      return [...prev, newItem];
-    });
-    showToast(`Added ${product.name} to cart!`);
+    const newItem = createCartItem(product, quantity, options, unitPrice);
+    setCart((prev) => addCartItem(prev, newItem));
+    if (getDrinkQuantity(cart, product.id) + quantity > MAX_PER_DRINK) {
+      showToast(`You can order up to ${MAX_PER_DRINK} of each drink`, 'info');
+    } else {
+      showToast(`Added ${product.name} to cart!`);
+    }
   };
+
+  const reorder = (order) => {
+    const newItems = order.items.map((item) => createCartItem(item.product, item.quantity, item.options, item.unitPrice));
+    setCart((prev) => newItems.reduce(addCartItem, prev));
+    const isOverLimit = newItems.some(({ product }) =>
+      getDrinkQuantity(cart, product.id) + getDrinkQuantity(newItems, product.id) > MAX_PER_DRINK
+    );
+    showToast(isOverLimit ? `You can order up to ${MAX_PER_DRINK} of each drink` : 'Added your order to the cart!', isOverLimit ? 'info' : 'success');
+  };
+
+  const canAddMore = (product) => getDrinkQuantity(cart, product.id) < MAX_PER_DRINK;
 
   const updateQuantity = (itemId, delta) => {
     setCart((prev) => {
       return prev
         .map((item) => {
           if (item.id === itemId) {
+            if (delta > 0 && getDrinkQuantity(prev, item.product.id) + delta > MAX_PER_DRINK) return item;
             const nextQty = item.quantity + delta;
             return nextQty > 0 ? { ...item, quantity: nextQty } : null;
           }
@@ -241,6 +257,8 @@ export function CartProvider({ children }) {
       value={{
         cart,
         addToCart,
+        reorder,
+        canAddMore,
         updateQuantity,
         removeFromCart,
         clearCart,

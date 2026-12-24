@@ -79,6 +79,12 @@ it('rejects an unknown coupon', async () => {
   expect(screen.getByText('Invalid coupon code')).toBeTruthy();
 });
 
+it.each(['brew cold', 'cold  brew', ' COLD   brew '])('finds the cold brew when searching "%s"', (search) => {
+  openPage(`/explore?search=${encodeURIComponent(search)}`);
+  expect(document.querySelector('#product-prod-1')).toBeTruthy();
+  expect(document.querySelector('#product-prod-4')).toBeNull();
+});
+
 it('says so when an order does not exist', () => {
   openPage('/order-tracking?orderId=DRK-0000');
   expect(screen.getByRole('heading', { name: 'Order Not Found' })).toBeTruthy();

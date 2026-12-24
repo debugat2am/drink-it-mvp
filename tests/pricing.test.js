@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { COUPONS, findCoupon } from '../src/data/coupons';
 import { PRODUCTS } from '../src/data/products';
-import { createCartItem, formatOptions, getLineTotal, getUnitPrice, isHot } from '../src/utils/cartItems';
+import { addCartItem, createCartItem, formatOptions, getDrinkQuantity, getLineTotal, getUnitPrice, isHot, MAX_PER_DRINK } from '../src/utils/cartItems';
 import { validateCheckout } from '../src/utils/checkoutForm';
+import { parseCart } from '../src/utils/storedData';
 
 const coldBrew = PRODUCTS.find((product) => product.id === 'prod-1');
 const hotDrink = PRODUCTS.find(isHot);
@@ -41,6 +42,22 @@ describe('cart lines', () => {
   it('has no ice option on hot drinks', () => {
     const item = createCartItem(hotDrink, 1, { ice: 'Less Ice' });
     expect(formatOptions(item.options)).toBe('Regular • Normal Sweet');
+  });
+});
+
+describe('quantity limit', () => {
+  const regular = createCartItem(coldBrew, 15, { size: 'Regular' });
+  const large = createCartItem(coldBrew, 10, { size: 'Large (+₹40)' });
+
+  it('counts all sizes of a drink together', () => {
+    const cart = [regular, large].reduce(addCartItem, []);
+    expect(cart.map((item) => item.quantity)).toEqual([15, 5]);
+    expect(addCartItem(cart, regular)).toBe(cart);
+  });
+
+  it('applies to carts saved before the limit', () => {
+    const cart = parseCart([{ ...regular, quantity: 151 }]);
+    expect(getDrinkQuantity(cart, coldBrew.id)).toBe(MAX_PER_DRINK);
   });
 });
 
