@@ -30,6 +30,18 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
 
+  // Close the menu whenever the page changes, including with the Back button
+  const [menuLocationKey, setMenuLocationKey] = useState(location.key);
+  if (menuLocationKey !== location.key) {
+    setMenuLocationKey(location.key);
+    setMobileMenuOpen(false);
+  }
+
+  const openCart = () => {
+    setMobileMenuOpen(false);
+    setIsCartDrawerOpen(true);
+  };
+
   const openLocationFromMenu = () => {
     // The menu closes, so closing the popup should return keyboard focus here
     menuButtonRef.current.focus();
@@ -144,7 +156,7 @@ export default function Navbar() {
               {/* Cart Button */}
               <button 
                 className="cart-nav-btn"
-                onClick={() => setIsCartDrawerOpen(true)}
+                onClick={openCart}
                 id="navbar-cart-btn"
                 aria-label={`Cart with ${totalItemCount} items`}
               >
@@ -224,7 +236,7 @@ export default function Navbar() {
         </Link>
         <button 
           className="bottom-bar-item bottom-bar-cart"
-          onClick={() => setIsCartDrawerOpen(true)}
+          onClick={openCart}
         >
           <div style={{ position: 'relative' }}>
             <ShoppingBag size={20} />
