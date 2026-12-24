@@ -108,10 +108,12 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Credit required by the photo's CC BY-SA licence */}
+        {/* Credits required by the photos' licences */}
         <p className="footer-photo-credit">
           Red Bull photo by <a href="https://commons.wikimedia.org/wiki/File:Red_Bull_Energy_Drink,_Dongguan,_China_1_May_2024.jpg" target="_blank" rel="noreferrer">メイド理世</a>,{' '}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, resized.
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.{' '}
+          Coconut water photo by <a href="https://commons.wikimedia.org/wiki/File:Buko_drink_(Philippines).jpg" target="_blank" rel="noreferrer">Sean Bonus</a>,{' '}
+          <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>. Both resized.
         </p>
 
       </div>
