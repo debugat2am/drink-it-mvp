@@ -6,15 +6,24 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 // exists so the Back button closes the popup instead of leaving the page.
 const openPopups = [];
 let syncTimer;
+let isGoingBack = false;
 
 const hasPopupEntry = () => window.history.state?.isPopup === true;
 
+// Going back makes the browser restore the scroll position from when the popup
+// opened, so the page behind must not move until that has finished.
+const setPageScrollLocked = (isLocked) => document.body.classList.toggle('popup-open', isLocked);
+
 function syncHistory() {
+  if (isGoingBack) return;
   if (openPopups.length > 0 && !hasPopupEntry()) {
     // Keep the router's own state, so it still sees the same page
     window.history.pushState({ ...window.history.state, isPopup: true }, '');
   } else if (openPopups.length === 0 && hasPopupEntry()) {
+    isGoingBack = true;
     window.history.back();
+  } else if (openPopups.length === 0) {
+    setPageScrollLocked(false);
   }
 }
 
@@ -46,10 +55,17 @@ function handleKeyDown(event) {
 }
 
 function handlePopState() {
-  if (hasPopupEntry()) return;
-  openPopups.at(-1).close();
-  scheduleSync();
+  if (isGoingBack) {
+    // Our own step back has finished. A popup opened meanwhile stays open.
+    isGoingBack = false;
+    scheduleSync();
+  } else if (openPopups.length > 0 && !hasPopupEntry()) {
+    openPopups.at(-1).close();
+    scheduleSync();
+  }
 }
+
+window.addEventListener('popstate', handlePopState);
 
 // Close on Esc and Back, and keep keyboard focus inside. Put the returned ref on
 // the popup element, with tabIndex={-1}. When a close handler also navigates, use
@@ -70,9 +86,9 @@ export function usePopup(isOpen, onClose) {
     const popup = { container, close: () => onCloseRef.current() };
     if (openPopups.length === 0) {
       window.addEventListener('keydown', handleKeyDown);
-      window.addEventListener('popstate', handlePopState);
     }
     openPopups.push(popup);
+    setPageScrollLocked(true);
     scheduleSync();
     (container.querySelector('[data-autofocus]') ?? container).focus({ preventScroll: true });
 
@@ -80,7 +96,6 @@ export function usePopup(isOpen, onClose) {
       openPopups.splice(openPopups.indexOf(popup), 1);
       if (openPopups.length === 0) {
         window.removeEventListener('keydown', handleKeyDown);
-        window.removeEventListener('popstate', handlePopState);
       }
       scheduleSync();
       if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });

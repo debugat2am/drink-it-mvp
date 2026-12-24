@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { 
   Search, 
@@ -49,6 +49,14 @@ function ExploreCatalog() {
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   const filtersRef = usePopup(isMobileFilterOpen, () => setIsMobileFilterOpen(false));
+
+  // From 992px the filters are a sidebar, not a popup (e.g. after rotating a tablet)
+  useEffect(() => {
+    const sidebarQuery = window.matchMedia('(min-width: 992px)');
+    const closePopup = () => setIsMobileFilterOpen(false);
+    sidebarQuery.addEventListener('change', closePopup);
+    return () => sidebarQuery.removeEventListener('change', closePopup);
+  }, []);
 
   // Filtering & Sorting logic
   const filteredProducts = useMemo(() => {
