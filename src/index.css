@@ -42,6 +42,7 @@
   --primary-light: #FF8A65;
   --primary-glow: rgba(255, 87, 34, 0.2);
   --primary-gradient: linear-gradient(135deg, #FF5722 0%, #FF9800 100%);
+  --button-gradient: linear-gradient(135deg, #C2410C 0%, #C74E00 100%); /* Dark enough for white text */
   --secondary-gradient: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
   --accent-blue: #0284C7;
   --accent-green: #10B981;
@@ -217,7 +218,7 @@ button:disabled {
 }
 
 .btn-primary {
-  background: var(--primary-gradient);
+  background: var(--button-gradient);
   color: white;
   box-shadow: 0 4px 14px rgba(255, 87, 34, 0.35);
 }
@@ -2006,9 +2007,9 @@ button:disabled {
 }
 
 .cat-chip-btn.active {
-  background: var(--primary);
+  background: var(--primary-text);
   color: white;
-  border-color: var(--primary);
+  border-color: var(--primary-text);
   box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
 }
 
@@ -2971,7 +2972,7 @@ button:disabled {
 }
 
 .checkout-btn-price {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.2);
   padding: 2px 8px;
   border-radius: 6px;
   font-weight: 800;
