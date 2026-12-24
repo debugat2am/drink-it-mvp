@@ -12,7 +12,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { FREE_DELIVERY_THRESHOLD, getLineTotal } from '../utils/cartItems';
+import { FREE_DELIVERY_THRESHOLD, formatOptions, getLineTotal } from '../utils/cartItems';
 import { PRODUCTS } from '../data/products';
 
 export default function Cart() {
@@ -145,7 +145,7 @@ export default function Cart() {
                       <h4 className="cart-row-title">{item.product.name}</h4>
                       {item.options && (
                         <div className="cart-row-options">
-                          {item.options.size} • {item.options.ice} • {item.options.sugar}
+                          {formatOptions(item.options)}
                         </div>
                       )}
                       <div className="cart-row-price-mobile hide-on-desktop">

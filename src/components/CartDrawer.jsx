@@ -11,7 +11,8 @@ import {
   Sparkles 
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { FREE_DELIVERY_THRESHOLD, getLineTotal } from '../utils/cartItems';
+import { usePopup } from '../hooks/usePopup';
+import { FREE_DELIVERY_THRESHOLD, formatOptions, getLineTotal } from '../utils/cartItems';
 
 export default function CartDrawer() {
   const navigate = useNavigate();
@@ -34,6 +35,8 @@ export default function CartDrawer() {
 
   const [couponInput, setCouponInput] = useState('');
 
+  const popupRef = usePopup(isCartDrawerOpen, () => setIsCartDrawerOpen(false));
+
   if (!isCartDrawerOpen) return null;
 
   const handleApplyCoupon = (e) => {
@@ -45,7 +48,7 @@ export default function CartDrawer() {
 
   const handleGoToCheckout = () => {
     setIsCartDrawerOpen(false);
-    navigate('/checkout');
+    navigate('/checkout', { replace: true });
   };
 
   const remainingForFreeDelivery = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
@@ -54,6 +57,8 @@ export default function CartDrawer() {
   return (
     <div className="modal-backdrop" onClick={() => setIsCartDrawerOpen(false)}>
       <div 
+        ref={popupRef}
+        tabIndex={-1}
         className="cart-drawer-panel"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
@@ -112,7 +117,7 @@ export default function CartDrawer() {
                 className="btn btn-primary"
                 onClick={() => {
                   setIsCartDrawerOpen(false);
-                  navigate('/explore');
+                  navigate('/explore', { replace: true });
                 }}
               >
                 Browse Drinks
@@ -133,7 +138,7 @@ export default function CartDrawer() {
                     <div className="cart-item-name">{item.product.name}</div>
                     {item.options && (
                       <div className="cart-item-specs">
-                        {item.options.size} • {item.options.ice} • {item.options.sugar}
+                        {formatOptions(item.options)}
                       </div>
                     )}
                     <div className="cart-item-price">

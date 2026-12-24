@@ -1,15 +1,11 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  PackageCheck, 
-  Clock, 
-  MapPin, 
-  ArrowRight, 
-  Repeat, 
-  Sparkles, 
-  CheckCircle2, 
-  ShoppingBag,
-  ExternalLink
+import {
+  PackageCheck,
+  Clock,
+  MapPin,
+  ArrowRight,
+  Repeat
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 

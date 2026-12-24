@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { LOCATIONS } from '../data/locations';
 import { PRODUCTS } from '../data/products';
@@ -76,10 +76,13 @@ export function CartProvider({ children }) {
 
   // Toast notification state
   const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
 
   const showToast = (message, type = 'success') => {
+    // Each message gets its full time, even if an earlier one was still showing
+    clearTimeout(toastTimerRef.current);
     setToast({ message, type });
-    setTimeout(() => {
+    toastTimerRef.current = setTimeout(() => {
       setToast(null);
     }, 2800);
   };

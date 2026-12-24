@@ -124,7 +124,8 @@ export default function Navbar() {
             {/* Right CTAs: Cart Drawer trigger */}
             <div className="nav-right">
               <Link 
-                to="/explore" 
+                to="/" 
+                state={{ scrollTo: 'craving-matcher' }}
                 className="btn btn-secondary btn-sm nav-desktop-only"
                 style={{ borderRadius: '12px', fontSize: '0.85rem' }}
               >

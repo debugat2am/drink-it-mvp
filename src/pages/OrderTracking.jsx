@@ -14,10 +14,12 @@ import {
   Play,
   Pause,
   HelpCircle,
-  ThermometerSnowflake
+  ThermometerSnowflake,
+  ThermometerSun
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { getLineTotal } from '../utils/cartItems';
+import { usePopup } from '../hooks/usePopup';
+import { formatOptions, getLineTotal, isHot } from '../utils/cartItems';
 
 const STAGES = [
   {
@@ -51,7 +53,7 @@ const STAGES = [
   {
     key: 'Delivered',
     title: 'Delivered — Enjoy Your Craving!',
-    description: 'Handed over fresh, cold & fizzy. Take your first sip!',
+    description: 'Handed over fresh and sealed. Take your first sip!',
     icon: Sparkles,
     etaText: 'Delivered just now'
   }
@@ -62,11 +64,13 @@ export default function OrderTracking() {
   const { orders, advanceOrderStage } = useCart();
   const orderId = searchParams.get('orderId');
 
-  // Find active order or default to the most recent order
-  const activeOrder = orders.find((o) => o.id === orderId) || orders[0];
+  // Without an order ID in the link, show the most recent order
+  const activeOrder = orderId ? orders.find((o) => o.id === orderId) : orders[0];
 
   const [isAutoSimulating, setIsAutoSimulating] = useState(false);
   const [showSupportModal, setShowSupportModal] = useState(false);
+
+  const supportPopupRef = usePopup(showSupportModal, () => setShowSupportModal(false));
 
   // Auto progression effect if enabled
   useEffect(() => {
@@ -88,12 +92,14 @@ export default function OrderTracking() {
       <div className="container" style={{ padding: '80px 16px', textAlign: 'center' }}>
         <div className="empty-cart-card" style={{ maxWidth: '480px', margin: '0 auto' }}>
           <div style={{ fontSize: '3rem', marginBottom: '12px' }}>📦</div>
-          <h2>No Active Orders Found</h2>
+          <h2>{orderId ? 'Order Not Found' : 'No Active Orders Found'}</h2>
           <p style={{ color: '#64748B', marginBottom: '20px' }}>
-            You haven't placed any demo orders yet. Place one through our demo checkout to test live tracking!
+            {orderId
+              ? `We couldn't find order #${orderId} in this browser. Check the order number or see all your orders.`
+              : "You haven't placed any demo orders yet. Place one through our demo checkout to test live tracking!"}
           </p>
-          <Link to="/explore" className="btn btn-primary">
-            Browse Drinks & Place Demo Order
+          <Link to={orderId ? '/orders' : '/explore'} className="btn btn-primary">
+            {orderId ? 'View My Orders' : 'Browse Drinks & Place Demo Order'}
           </Link>
         </div>
       </div>
@@ -102,6 +108,8 @@ export default function OrderTracking() {
 
   const currentStage = activeOrder.currentStageIndex ?? 0;
   const isDelivered = currentStage === 4;
+  const hasHot = activeOrder.items.some((item) => isHot(item.product));
+  const hasCold = activeOrder.items.some((item) => !isHot(item.product));
 
   return (
     <div className="order-tracking-page">
@@ -173,8 +181,8 @@ export default function OrderTracking() {
 
             <div className="timeline-steps-list">
               {STAGES.map((stage, idx) => {
-                const isPassed = idx < currentStage;
-                const isCurrent = idx === currentStage;
+                const isPassed = idx < currentStage || isDelivered;
+                const isCurrent = idx === currentStage && !isDelivered;
                 const isPending = idx > currentStage;
                 const IconComponent = stage.icon;
 
@@ -215,11 +223,14 @@ export default function OrderTracking() {
 
             {/* Thermal Safety Pod Callout */}
             <div className="timeline-pod-guarantee">
-              <ThermometerSnowflake size={20} color="#0284C7" />
+              {hasCold
+                ? <ThermometerSnowflake size={20} color="#0284C7" />
+                : <ThermometerSun size={20} color="#D97706" />}
               <div>
                 <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>Thermal Insulation Monitored</div>
                 <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
-                  Your cold beverage is monitored inside an insulated pouch at &lt;5°C with no ice melting.
+                  {hasCold && 'Cold drinks are monitored inside an insulated pouch below 5°C with no ice melting. '}
+                  {hasHot && 'Hot drinks travel in a sealed thermal flask to stay hot.'}
                 </div>
               </div>
             </div>
@@ -287,7 +298,7 @@ export default function OrderTracking() {
                         <div className="receipt-item-store">{item.product.store}</div>
                         {item.options && (
                           <div className="receipt-item-store">
-                            {item.options.size} • {item.options.ice} • {item.options.sugar}
+                            {formatOptions(item.options)}
                           </div>
                         )}
                       </div>
@@ -351,7 +362,7 @@ export default function OrderTracking() {
       {/* Support Simulation Modal */}
       {showSupportModal && (
         <div className="modal-backdrop" onClick={() => setShowSupportModal(false)}>
-          <div className="modal-content" style={{ maxWidth: '460px' }} onClick={(e) => e.stopPropagation()}>
+          <div ref={supportPopupRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Drink It Demo Support" className="modal-content" style={{ maxWidth: '460px' }} onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">Drink It Demo Support</h3>
               <button className="modal-close-btn" onClick={() => setShowSupportModal(false)}>×</button>

@@ -47,7 +47,7 @@ function AppContent() {
           <Route path="/order-tracking" element={<OrderTracking />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/favorites" element={<Favorites />} />
-          <Route path="*" element={<Navigate to="/" replace state={{ keepScroll: true }} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 

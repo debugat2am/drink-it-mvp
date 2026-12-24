@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { X, MapPin, Check, Clock, Search, Building2, GraduationCap, Briefcase } from 'lucide-react';
+import { X, Check, Clock, Search, Building2, GraduationCap, Briefcase } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { usePopup } from '../hooks/usePopup';
 import { LOCATIONS } from '../data/locations';
 
 export default function LocationModal() {
@@ -13,6 +14,8 @@ export default function LocationModal() {
   } = useCart();
 
   const [searchQuery, setSearchQuery] = useState('');
+
+  const popupRef = usePopup(isLocationModalOpen, () => setIsLocationModalOpen(false));
 
   if (!isLocationModalOpen) return null;
 
@@ -36,6 +39,8 @@ export default function LocationModal() {
   return (
     <div className="modal-backdrop" onClick={() => setIsLocationModalOpen(false)}>
       <div 
+        ref={popupRef}
+        tabIndex={-1}
         className="modal-content location-modal"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
@@ -69,7 +74,7 @@ export default function LocationModal() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="location-search-input"
-            autoFocus
+            data-autofocus
           />
         </div>
 

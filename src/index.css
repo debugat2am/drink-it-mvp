@@ -1534,6 +1534,23 @@ input, select, textarea {
   overflow: hidden;
 }
 
+.card-title-btn {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: inherit;
+}
+
+.product-card:has(.card-title-btn:focus-visible),
+.payment-option-card:has(input:focus-visible) {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.card-title-btn:focus-visible {
+  outline: none;
+}
+
 .card-description {
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -1635,6 +1652,12 @@ input, select, textarea {
 .differentiation-section {
   padding: 60px 0;
   background: #F8FAFC;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
 }
 
 .diff-cards-grid {
@@ -3225,6 +3248,8 @@ input, select, textarea {
 }
 
 .payment-option-card {
+  display: block;
+  position: relative;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 14px;
@@ -4255,6 +4280,25 @@ input, select, textarea {
   textarea {
     font-size: 16px !important;
   }
+}
+
+/* Popups take focus when they open, but aren't controls themselves */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Keep linked sections clear of the sticky navbar */
+section[id] {
+  scroll-margin-top: 70px;
 }
 
 /* Responsive Utilities */

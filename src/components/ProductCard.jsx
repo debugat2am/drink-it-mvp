@@ -98,7 +98,8 @@ export default function ProductCard({ product }) {
         </div>
 
         <h3 className="card-title" title={product.name}>
-          {product.name}
+          {/* The click bubbles up to the card, which opens the popup */}
+          <button type="button" className="card-title-btn" aria-haspopup="dialog">{product.name}</button>
         </h3>
 
         <p className="card-description">

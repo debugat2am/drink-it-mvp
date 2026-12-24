@@ -1,7 +1,7 @@
 import { PRODUCTS } from '../data/products';
 import { LOCATIONS } from '../data/locations';
 import { findCoupon } from '../data/coupons';
-import { createCartItem } from './cartItems';
+import { createCartItem, isHot } from './cartItems';
 
 export const ORDER_STAGES = ['Order Confirmed', 'Preparing', 'Picked Up', 'On the Way', 'Delivered'];
 
@@ -15,9 +15,13 @@ const toText = (value) => (typeof value === 'string' ? value : '');
 const isQuantity = (value) => Number.isInteger(value) && value > 0;
 const findProduct = (id) => PRODUCTS.find((product) => product.id === id);
 
-function parseOptions(options) {
+function parseOptions(options, product) {
   if (!isObject(options)) return undefined;
-  return { size: toText(options.size), ice: toText(options.ice), sugar: toText(options.sugar) };
+  return {
+    size: toText(options.size),
+    ice: isHot(product) ? '' : toText(options.ice),
+    sugar: toText(options.sugar)
+  };
 }
 
 export function parseCart(value) {
@@ -27,8 +31,10 @@ export function parseCart(value) {
     const product = findProduct(saved?.product?.id);
     if (!product || !isQuantity(saved.quantity)) return;
     const unitPrice = isPrice(saved.unitPrice) ? saved.unitPrice : undefined;
-    const item = createCartItem(product, saved.quantity, parseOptions(saved.options), unitPrice);
-    items.set(item.id, item);
+    const item = createCartItem(product, saved.quantity, parseOptions(saved.options, product), unitPrice);
+    // Hot drinks saved with different ice options are now the same item
+    const existing = items.get(item.id);
+    items.set(item.id, existing ? { ...existing, quantity: existing.quantity + item.quantity } : item);
   });
   return [...items.values()];
 }
@@ -41,7 +47,7 @@ function parseOrderItem(saved) {
   return {
     product: { ...product, price },
     quantity: saved.quantity,
-    options: parseOptions(saved.options),
+    options: parseOptions(saved.options, product),
     unitPrice: isPrice(saved.unitPrice) ? saved.unitPrice : undefined
   };
 }

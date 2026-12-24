@@ -12,6 +12,7 @@ import { PRODUCTS } from '../data/products';
 import { CATEGORIES } from '../data/categories';
 import { OCCASIONS } from '../utils/recommendations';
 import ProductCard from '../components/ProductCard';
+import { usePopup } from '../hooks/usePopup';
 
 const CATEGORY_NAMES = Object.fromEntries(CATEGORIES.map((cat) => [cat.id, cat.name]));
 
@@ -46,6 +47,8 @@ function ExploreCatalog() {
   const [maxPrice, setMaxPrice] = useState(250); // Slider up to 250
   const [sortBy, setSortBy] = useState('recommended'); // 'recommended', 'price-asc', 'price-desc', 'rating', 'fastest'
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+
+  const filtersRef = usePopup(isMobileFilterOpen, () => setIsMobileFilterOpen(false));
 
   // Filtering & Sorting logic
   const filteredProducts = useMemo(() => {
@@ -105,7 +108,7 @@ function ExploreCatalog() {
     setMaxDeliveryTime('all');
     setMaxPrice(250);
     setSortBy('recommended');
-    setSearchParams({});
+    setSearchParams({}, { replace: true });
   };
 
   const hasActiveFilters = 
@@ -177,7 +180,7 @@ function ExploreCatalog() {
         <div className="catalog-layout">
           
           {/* Desktop Filter Sidebar */}
-          <aside className={`filters-sidebar ${isMobileFilterOpen ? 'mobile-visible' : ''}`}>
+          <aside ref={filtersRef} tabIndex={-1} className={`filters-sidebar ${isMobileFilterOpen ? 'mobile-visible' : ''}`}>
             <div className="filters-sidebar-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <SlidersHorizontal size={18} color="#FF5722" />
@@ -193,6 +196,7 @@ function ExploreCatalog() {
                 )}
                 <button 
                   className="hide-with-filter-sidebar modal-close-btn"
+                  aria-label="Close filters"
                   onClick={() => setIsMobileFilterOpen(false)}
                 >
                   <X size={18} />

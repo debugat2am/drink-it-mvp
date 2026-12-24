@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
-import { 
-  X, 
-  Star, 
-  Clock, 
-  Heart, 
-  Plus, 
-  Minus, 
-  Flame, 
-  Droplet, 
-  Store, 
-  ShieldCheck, 
-  ShoppingBag,
-  Sparkles
+import {
+  X,
+  Star,
+  Clock,
+  Heart,
+  Plus,
+  Minus,
+  Flame,
+  Droplet,
+  Store,
+  ShieldCheck,
+  ShoppingBag
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { SIZE_OPTIONS, getUnitPrice } from '../utils/cartItems';
+import { usePopup } from '../hooks/usePopup';
+import { SIZE_OPTIONS, getUnitPrice, isHot } from '../utils/cartItems';
 
 // Mounted only while open, so every popup starts with default options
 export default function ProductModal() {
@@ -37,6 +37,8 @@ function ProductModalContent() {
   const [sugar, setSugar] = useState('Normal Sweet');
   const [imgError, setImgError] = useState(false);
 
+  const popupRef = usePopup(true, () => setActiveProduct(null));
+
   const favorited = isFavorite(activeProduct.id);
 
   const unitPrice = getUnitPrice(activeProduct, size);
@@ -54,6 +56,8 @@ function ProductModalContent() {
   return (
     <div className="modal-backdrop" onClick={() => setActiveProduct(null)}>
       <div 
+        ref={popupRef}
+        tabIndex={-1}
         className="modal-content product-detail-modal"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
@@ -201,21 +205,23 @@ function ProductModalContent() {
               </div>
 
               {/* Ice Temperature */}
-              <div className="custom-option-group">
-                <label className="custom-label">Ice / Chill Preference</label>
-                <div className="custom-chips">
-                  {['No Ice', 'Less Ice', 'Standard Ice', 'Extra Chilled'].map((opt) => (
-                    <button
-                      key={opt}
-                      type="button"
-                      className={`custom-chip ${ice === opt ? 'active' : ''}`}
-                      onClick={() => setIce(opt)}
-                    >
-                      {opt}
-                    </button>
-                  ))}
+              {!isHot(activeProduct) && (
+                <div className="custom-option-group">
+                  <label className="custom-label">Ice / Chill Preference</label>
+                  <div className="custom-chips">
+                    {['No Ice', 'Less Ice', 'Standard Ice', 'Extra Chilled'].map((opt) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        className={`custom-chip ${ice === opt ? 'active' : ''}`}
+                        onClick={() => setIce(opt)}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             <hr className="modal-divider" />

@@ -14,10 +14,16 @@ export function getUnitPrice(product, size) {
   return Math.max(MIN_UNIT_PRICE, product.price + (SIZE_PRICE_ADJUSTMENTS[size] ?? 0));
 }
 
+export const isHot = (product) => product.temperature === 'Hot';
+
+export function formatOptions({ size, ice, sugar }) {
+  return [size, ice, sugar].filter(Boolean).join(' • ');
+}
+
 // A cart line is one product in one exact configuration
 export function createCartItem(product, quantity, options, unitPrice) {
   const size = options?.size || 'Regular';
-  const ice = options?.ice || 'Standard Ice';
+  const ice = isHot(product) ? '' : options?.ice || 'Standard Ice';
   const sugar = options?.sugar || 'Normal Sweet';
   return {
     id: [product.id, size, ice, sugar].join('|'),

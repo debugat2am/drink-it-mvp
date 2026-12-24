@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Coffee, Heart, ShieldAlert, Sparkles, MapPin, ExternalLink } from 'lucide-react';
+import { Coffee, ShieldAlert, Sparkles } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -74,10 +74,10 @@ export default function Footer() {
           <div className="footer-col">
             <h4 className="footer-heading">Entrepreneurship</h4>
             <ul className="footer-links">
-              <li><a href="#how-it-works">How It Works</a></li>
-              <li><a href="#why-drinkit">Startup Differentiation</a></li>
-              <li><a href="#pitch-highlights">FFE Pitch Highlights</a></li>
-              <li><a href="#future-scope">Future Roadmap 2026</a></li>
+              <li><Link to="/" state={{ scrollTo: 'how-it-works' }}>How It Works</Link></li>
+              <li><Link to="/" state={{ scrollTo: 'why-drinkit' }}>Startup Differentiation</Link></li>
+              <li><Link to="/" state={{ scrollTo: 'pitch-highlights' }}>FFE Pitch Highlights</Link></li>
+              <li><Link to="/" state={{ scrollTo: 'future-scope' }}>Future Roadmap 2026</Link></li>
               <li><span style={{ fontSize: '0.82rem', color: '#94A3B8' }}>Contact: student.founder@drinkit.demo</span></li>
             </ul>
           </div>

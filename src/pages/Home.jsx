@@ -1,27 +1,23 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  Sparkles, 
-  Search, 
-  MapPin, 
-  Clock, 
-  ArrowRight, 
-  Flame, 
-  ShieldCheck, 
-  Coffee, 
-  Zap, 
-  Heart, 
-  CheckCircle2, 
-  AlertCircle,
-  HelpCircle,
-  TrendingUp,
+import {
+  Sparkles,
+  Search,
+  MapPin,
+  Clock,
+  ArrowRight,
+  Flame,
+  Coffee,
+  Zap,
   ThermometerSnowflake,
   ShieldAlert,
   X
 } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/products';
+import { ROADMAP } from '../data/roadmap';
 import { useCart } from '../context/CartContext';
+import { usePopup } from '../hooks/usePopup';
 import CategoryCard from '../components/CategoryCard';
 import ProductCard from '../components/ProductCard';
 import RecommendationSection from '../components/RecommendationSection';
@@ -31,6 +27,8 @@ export default function Home() {
   const { currentLocation, setIsLocationModalOpen } = useCart();
   const [heroSearch, setHeroSearch] = useState('');
   const [regulatedModalInfo, setRegulatedModalInfo] = useState(null);
+
+  const regulatedPopupRef = usePopup(regulatedModalInfo !== null, () => setRegulatedModalInfo(null));
 
   const bestsellers = PRODUCTS.filter((p) => p.tags && p.tags.includes('Bestseller')).slice(0, 4);
 
@@ -98,10 +96,10 @@ export default function Home() {
                   <span>Explore Drinks</span>
                   <ArrowRight size={18} />
                 </Link>
-                <a href="#craving-matcher" className="btn btn-secondary btn-lg" id="hero-craving-cta">
+                <Link to="/" state={{ scrollTo: 'craving-matcher' }} className="btn btn-secondary btn-lg" id="hero-craving-cta">
                   <Sparkles size={18} color="#FF5722" />
                   <span>What Are You Craving?</span>
-                </a>
+                </Link>
               </div>
 
               {/* Current Location Quick Info */}
@@ -382,10 +380,32 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 8. FUTURE ROADMAP */}
+      <section className="how-it-works-section" id="future-scope">
+        <div className="container">
+          <div className="section-head-centered">
+            <span className="section-eyebrow">What Comes Next</span>
+            <h2 className="section-main-heading">Future Roadmap</h2>
+            <p className="section-sub-heading">
+              Planned beyond this prototype. None of these are available yet.
+            </p>
+          </div>
+
+          <div className="roadmap-grid">
+            {ROADMAP.map((item) => (
+              <div key={item.title} className="diff-card">
+                <h3 className="diff-title">{item.title}</h3>
+                <p className="diff-desc">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Regulated Category Modal */}
       {regulatedModalInfo && (
         <div className="modal-backdrop" onClick={() => setRegulatedModalInfo(null)}>
-          <div className="modal-content" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+          <div ref={regulatedPopupRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={regulatedModalInfo.name} className="modal-content" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <ShieldAlert size={22} color="#F59E0B" />

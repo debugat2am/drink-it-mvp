@@ -15,7 +15,7 @@ import {
   Info
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { getLineTotal } from '../utils/cartItems';
+import { formatOptions, getLineTotal } from '../utils/cartItems';
 import { validateCheckout } from '../utils/checkoutForm';
 
 export default function Checkout() {
@@ -307,13 +307,18 @@ export default function Checkout() {
                 </div>
               </div>
 
-              <div className="payment-options-grid">
+              <div className="payment-options-grid" role="radiogroup" aria-label="Payment method">
                 
                 {/* UPI Option */}
-                <div 
-                  className={`payment-option-card ${paymentMethod === 'upi' ? 'selected' : ''}`}
-                  onClick={() => setPaymentMethod('upi')}
-                >
+                <label className={`payment-option-card ${paymentMethod === 'upi' ? 'selected' : ''}`}>
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="upi"
+                    checked={paymentMethod === 'upi'}
+                    onChange={() => setPaymentMethod('upi')}
+                    className="visually-hidden"
+                  />
                   <div className="payment-option-top">
                     <div className="payment-radio-circle">
                       {paymentMethod === 'upi' && <div className="payment-radio-dot"></div>}
@@ -333,13 +338,18 @@ export default function Checkout() {
                       </span>
                     </div>
                   )}
-                </div>
+                </label>
 
                 {/* Card Option */}
-                <div 
-                  className={`payment-option-card ${paymentMethod === 'card' ? 'selected' : ''}`}
-                  onClick={() => setPaymentMethod('card')}
-                >
+                <label className={`payment-option-card ${paymentMethod === 'card' ? 'selected' : ''}`}>
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="card"
+                    checked={paymentMethod === 'card'}
+                    onChange={() => setPaymentMethod('card')}
+                    className="visually-hidden"
+                  />
                   <div className="payment-option-top">
                     <div className="payment-radio-circle">
                       {paymentMethod === 'card' && <div className="payment-radio-dot"></div>}
@@ -359,13 +369,18 @@ export default function Checkout() {
                       </div>
                     </div>
                   )}
-                </div>
+                </label>
 
                 {/* Cash on Delivery */}
-                <div 
-                  className={`payment-option-card ${paymentMethod === 'cod' ? 'selected' : ''}`}
-                  onClick={() => setPaymentMethod('cod')}
-                >
+                <label className={`payment-option-card ${paymentMethod === 'cod' ? 'selected' : ''}`}>
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="cod"
+                    checked={paymentMethod === 'cod'}
+                    onChange={() => setPaymentMethod('cod')}
+                    className="visually-hidden"
+                  />
                   <div className="payment-option-top">
                     <div className="payment-radio-circle">
                       {paymentMethod === 'cod' && <div className="payment-radio-dot"></div>}
@@ -385,7 +400,7 @@ export default function Checkout() {
                       </span>
                     </div>
                   )}
-                </div>
+                </label>
 
               </div>
             </div>
@@ -405,7 +420,7 @@ export default function Checkout() {
                       <span className="checkout-item-title">{item.product.name}</span>
                       <span className="checkout-item-store">{item.product.store}</span>
                       <span className="checkout-item-store checkout-item-options">
-                        {item.options.size} • {item.options.ice} • {item.options.sugar}
+                        {formatOptions(item.options)}
                       </span>
                     </div>
                     <div className="checkout-item-total">
