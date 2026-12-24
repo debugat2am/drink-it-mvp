@@ -144,7 +144,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>Exam Cram Rescue</div>
-                    <div style={{ fontSize: '0.72rem', color: '#059669', fontWeight: 600 }}>Zero Spills Guaranteed</div>
+                    <div style={{ fontSize: '0.72rem', color: '#047857', fontWeight: 600 }}>Zero Spills Guaranteed</div>
                   </div>
                 </div>
 

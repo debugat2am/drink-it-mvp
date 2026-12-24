@@ -236,7 +236,7 @@ export default function Cart() {
                 {appliedCoupon ? (
                   <div className="applied-coupon-pill">
                     <div>
-                      <span style={{ fontWeight: 700, color: '#059669' }}>✓ {appliedCoupon.code}</span>
+                      <span style={{ fontWeight: 700, color: '#047857' }}>✓ {appliedCoupon.code}</span>
                       <span style={{ fontSize: '0.78rem', color: '#64748B', display: 'block' }}>Saved ₹{appliedCoupon.discount}</span>
                     </div>
                     <button className="remove-coupon-btn" onClick={removeCoupon}>
@@ -269,7 +269,7 @@ export default function Cart() {
 
                 <div className="summary-row">
                   <span>Delivery Partner Fee</span>
-                  <span>{deliveryFee === 0 ? <span style={{ color: '#10B981', fontWeight: 600 }}>FREE</span> : `₹${deliveryFee}`}</span>
+                  <span>{deliveryFee === 0 ? <span style={{ color: '#047857', fontWeight: 600 }}>FREE</span> : `₹${deliveryFee}`}</span>
                 </div>
 
                 <div className="summary-row">

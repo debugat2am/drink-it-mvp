@@ -229,7 +229,7 @@ export default function CartDrawer() {
                     Delivery Partner Fee
                     {deliveryFee === 0 && <span className="free-tag"> FREE</span>}
                   </span>
-                  <span>{deliveryFee === 0 ? <span style={{ color: '#10B981', fontWeight: 600 }}>₹0</span> : `₹${deliveryFee}`}</span>
+                  <span>{deliveryFee === 0 ? <span style={{ color: '#047857', fontWeight: 600 }}>₹0</span> : `₹${deliveryFee}`}</span>
                 </div>
 
                 <div className="bill-row">
