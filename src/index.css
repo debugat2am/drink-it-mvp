@@ -268,6 +268,10 @@ button:disabled {
 }
 
 /* Toast */
+.toast-row {
+  padding: 8px 20px;
+}
+
 .toast-container {
   position: fixed;
   bottom: 80px;
@@ -745,6 +749,10 @@ button:disabled {
 }
 
 .bottom-bar-cart {
+  width: auto;
+  min-width: 20%;
+  flex-shrink: 0;
+  white-space: nowrap;
   color: var(--primary);
   font-weight: 700;
 }
@@ -4296,6 +4304,25 @@ button:disabled {
     white-space: normal;
   }
 
+  /* Location type on one line, delivery time and distance on the next */
+  .location-meta-row {
+    flex-wrap: wrap;
+    gap: 0 4px;
+  }
+
+  .loc-type-tag {
+    flex-basis: 100%;
+  }
+
+  .loc-type-tag + span {
+    display: none;
+  }
+
+  .location-card-item {
+    gap: 10px;
+    padding: 12px 10px;
+  }
+
   .modal-specs-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -4313,6 +4340,44 @@ button:disabled {
 
   .modal-add-btn {
     flex-basis: 100%;
+  }
+}
+
+/* Phones held sideways: photo beside the details, Add to Cart always in view */
+@media (min-width: 540px) and (max-width: 1023px) and (max-height: 500px) {
+  .product-modal-grid {
+    grid-template-columns: minmax(140px, 24%) 1fr;
+    gap: 16px;
+  }
+
+  .product-detail-modal {
+    padding: 16px;
+  }
+
+  .modal-store-bar {
+    padding-right: 32px; /* Room for the close button */
+  }
+
+  .modal-img-wrapper {
+    height: 170px;
+  }
+
+  .modal-specs-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-footer-action {
+    position: sticky;
+    bottom: -16px; /* Covers the popup's bottom padding */
+    margin-bottom: -16px;
+    padding: 10px 0 12px;
+    gap: 8px;
+    background: white;
+  }
+
+  .modal-add-btn {
+    padding: 12px;
+    font-size: 0.85rem;
   }
 }
 
