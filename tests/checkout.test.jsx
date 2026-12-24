@@ -60,6 +60,9 @@ it('does not place an order with missing details', async () => {
   await user.clear(screen.getByLabelText(/Recipient Name/));
   await user.click(document.querySelector('#place-demo-order-btn'));
   expect(screen.getByText('Enter the name of the person receiving the order.')).toBeTruthy();
+  const field = screen.getByLabelText(/Recipient Name/);
+  expect(document.activeElement).toBe(field);
+  expect(Element.prototype.scrollIntoView.mock.contexts).toContain(field);
   expect(savedOrders()).toEqual(before);
 });
 
