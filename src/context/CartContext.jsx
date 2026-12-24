@@ -1,8 +1,18 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { LOCATIONS } from '../data/locations';
 import { PRODUCTS } from '../data/products';
-import { createCartItem, getLineTotal } from '../utils/cartItems';
+import { findCoupon } from '../data/coupons';
+import { useStoredState } from '../hooks/useStoredState';
+import { FREE_DELIVERY_THRESHOLD, createCartItem, getLineTotal } from '../utils/cartItems';
+import {
+  ORDER_STAGES,
+  parseCart,
+  parseCouponCode,
+  parseFavorites,
+  parseLocation,
+  parseOrders
+} from '../utils/storedData';
 
 const CartContext = createContext();
 
@@ -10,79 +20,50 @@ const STORAGE_KEYS = {
   CART: 'drinkit_cart_v1',
   FAVORITES: 'drinkit_favorites_v1',
   ORDERS: 'drinkit_orders_v1',
-  LOCATION: 'drinkit_location_v1'
+  LOCATION: 'drinkit_location_v1',
+  COUPON: 'drinkit_coupon_v1'
 };
 
+// Shown in the order history before the user has ordered anything
+const SAMPLE_ORDER_ID = 'DRK-7841';
+
+const getEmptyCart = () => [];
+const getDefaultFavorites = () => ['prod-1', 'prod-4', 'prod-10'];
+const getDefaultLocation = () => LOCATIONS[0];
+const getNoCoupon = () => '';
+const getSampleOrders = () => [
+  {
+    id: SAMPLE_ORDER_ID,
+    createdAt: new Date(Date.now() - 45 * 60 * 1000).toISOString(),
+    items: [
+      { product: PRODUCTS[0], quantity: 2 },
+      { product: PRODUCTS[5], quantity: 1 }
+    ],
+    subtotal: 397,
+    deliveryFee: 0,
+    platformFee: 5,
+    discount: 50,
+    total: 352,
+    deliveryAddress: 'North Campus — Hostel Block C, Room 204',
+    contactNumber: '+91 98765 43210',
+    paymentMethod: 'UPI (GPay / PhonePe)',
+    status: 'Delivered',
+    currentStageIndex: 4,
+    deliveryPartner: {
+      name: 'Aman Sharma',
+      phone: '+91 98112 00412',
+      vehicle: 'Insulated E-Scooter',
+      rating: 4.9
+    }
+  }
+];
+
 export function CartProvider({ children }) {
-  // Cart state
-  const [cart, setCart] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.CART);
-      // Carts saved by older versions have no id or unitPrice, so rebuild each line
-      return saved
-        ? JSON.parse(saved).map((item) =>
-            createCartItem(item.product, item.quantity, item.options, item.unitPrice)
-          )
-        : [];
-    } catch {
-      return [];
-    }
-  });
-
-  // Favorites state
-  const [favorites, setFavorites] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.FAVORITES);
-      return saved ? JSON.parse(saved) : ['prod-1', 'prod-4', 'prod-10'];
-    } catch {
-      return ['prod-1', 'prod-4', 'prod-10'];
-    }
-  });
-
-  // Orders state
-  const [orders, setOrders] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.ORDERS);
-      return saved ? JSON.parse(saved) : [
-        {
-          id: 'DRK-7841',
-          createdAt: new Date(Date.now() - 45 * 60 * 1000).toISOString(),
-          items: [
-            { product: PRODUCTS[0], quantity: 2 },
-            { product: PRODUCTS[5], quantity: 1 }
-          ],
-          subtotal: 397,
-          deliveryFee: 0,
-          platformFee: 5,
-          discount: 50,
-          total: 352,
-          deliveryAddress: 'North Campus — Hostel Block C, Room 204',
-          contactNumber: '+91 98765 43210',
-          paymentMethod: 'UPI (GPay / PhonePe)',
-          status: 'Delivered',
-          currentStageIndex: 4,
-          deliveryPartner: {
-            name: 'Aman Sharma',
-            phone: '+91 98112 00412',
-            vehicle: 'Insulated E-Scooter',
-            rating: 4.9
-          }
-        }
-      ];
-    } catch {
-      return [];
-    }
-  });
-
-  // Location state
-  const [currentLocation, setCurrentLocation] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.LOCATION);
-      return saved ? JSON.parse(saved) : LOCATIONS[0];
-    } catch {
-      return LOCATIONS[0];
-    }
-  });
+  const [cart, setCart] = useStoredState(STORAGE_KEYS.CART, parseCart, getEmptyCart);
+  const [favorites, setFavorites] = useStoredState(STORAGE_KEYS.FAVORITES, parseFavorites, getDefaultFavorites);
+  const [orders, setOrders] = useStoredState(STORAGE_KEYS.ORDERS, parseOrders, getSampleOrders);
+  const [currentLocation, setCurrentLocation] = useStoredState(STORAGE_KEYS.LOCATION, parseLocation, getDefaultLocation);
+  const [couponCode, setCouponCode] = useStoredState(STORAGE_KEYS.COUPON, parseCouponCode, getNoCoupon);
 
   // Active product modal
   const [activeProduct, setActiveProduct] = useState(null);
@@ -95,26 +76,6 @@ export function CartProvider({ children }) {
 
   // Toast notification state
   const [toast, setToast] = useState(null);
-
-  // Coupon state
-  const [appliedCoupon, setAppliedCoupon] = useState({ code: 'FIRSTDRINK', discount: 30 });
-
-  // Persist states
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
-  }, [cart]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(favorites));
-  }, [favorites]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
-  }, [orders]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.LOCATION, JSON.stringify(currentLocation));
-  }, [currentLocation]);
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type });
@@ -177,14 +138,18 @@ export function CartProvider({ children }) {
   // Cart calculations
   const subtotal = cart.reduce((sum, item) => sum + getLineTotal(item), 0);
   const totalItemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  // Free delivery over ₹349, else ₹25
-  const deliveryFee = subtotal > 349 || subtotal === 0 ? 0 : 25;
+  // Free delivery from ₹349, else ₹25
+  const deliveryFee = subtotal >= FREE_DELIVERY_THRESHOLD || subtotal === 0 ? 0 : 25;
   const platformFee = subtotal > 0 ? 5 : 0;
+  const hasOrdered = orders.some((order) => order.id !== SAMPLE_ORDER_ID);
+  const canUseCoupon = (coupon) => !(coupon.firstOrderOnly && hasOrdered);
+  const savedCoupon = findCoupon(couponCode);
+  const appliedCoupon = savedCoupon && canUseCoupon(savedCoupon) ? savedCoupon : null;
   const discountAmount = appliedCoupon ? appliedCoupon.discount : 0;
   const grandTotal = Math.max(0, subtotal + deliveryFee + platformFee - discountAmount);
 
   // Place demo order
-  const placeDemoOrder = ({ deliveryAddress, contactNumber, paymentMethod, specialInstructions }) => {
+  const placeDemoOrder = ({ recipientName, deliveryAddress, contactNumber, paymentMethod, specialInstructions }) => {
     if (cart.length === 0) return null;
 
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
@@ -199,6 +164,7 @@ export function CartProvider({ children }) {
       platformFee,
       discount: discountAmount,
       total: grandTotal,
+      recipientName,
       deliveryAddress,
       contactNumber,
       paymentMethod,
@@ -215,6 +181,7 @@ export function CartProvider({ children }) {
 
     setOrders((prev) => [newOrder, ...prev]);
     clearCart();
+    setCouponCode('');
 
     // Trigger celebratory confetti
     try {
@@ -231,15 +198,14 @@ export function CartProvider({ children }) {
   };
 
   const advanceOrderStage = (orderId) => {
-    const STAGES = ['Order Confirmed', 'Preparing', 'Picked Up', 'On the Way', 'Delivered'];
     setOrders((prev) => {
       return prev.map((ord) => {
         if (ord.id === orderId) {
-          const nextIndex = Math.min(STAGES.length - 1, (ord.currentStageIndex ?? 0) + 1);
+          const nextIndex = Math.min(ORDER_STAGES.length - 1, (ord.currentStageIndex ?? 0) + 1);
           return {
             ...ord,
             currentStageIndex: nextIndex,
-            status: STAGES[nextIndex]
+            status: ORDER_STAGES[nextIndex]
           };
         }
         return ord;
@@ -248,23 +214,22 @@ export function CartProvider({ children }) {
   };
 
   const applyCouponCode = (code) => {
-    const upper = code.trim().toUpperCase();
-    if (upper === 'DRINKIT50' || upper === 'CAMPUS50') {
-      setAppliedCoupon({ code: upper, discount: 50 });
-      showToast('Coupon applied: ₹50 discount!');
-      return true;
+    const coupon = findCoupon(code.trim().toUpperCase());
+    if (!coupon) {
+      showToast('Invalid coupon code', 'error');
+      return false;
     }
-    if (upper === 'FIRSTDRINK') {
-      setAppliedCoupon({ code: upper, discount: 30 });
-      showToast('Coupon applied: ₹30 discount!');
-      return true;
+    if (!canUseCoupon(coupon)) {
+      showToast(`${coupon.code} is only valid on your first order`, 'error');
+      return false;
     }
-    showToast('Invalid coupon code. Try DRINKIT50 or FIRSTDRINK', 'error');
-    return false;
+    setCouponCode(coupon.code);
+    showToast(`Coupon applied: ₹${coupon.discount} discount!`);
+    return true;
   };
 
   const removeCoupon = () => {
-    setAppliedCoupon(null);
+    setCouponCode('');
     showToast('Coupon removed', 'info');
   };
 

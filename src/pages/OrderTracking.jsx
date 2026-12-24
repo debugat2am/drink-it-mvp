@@ -262,6 +262,7 @@ export default function OrderTracking() {
                   <div>
                     <strong style={{ fontSize: '0.88rem' }}>Destination:</strong>
                     <div style={{ fontSize: '0.82rem', color: '#475569' }}>
+                      {activeOrder.recipientName && <div>{activeOrder.recipientName}</div>}
                       {activeOrder.deliveryAddress}
                     </div>
                   </div>

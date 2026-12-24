@@ -12,7 +12,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { getLineTotal } from '../utils/cartItems';
+import { FREE_DELIVERY_THRESHOLD, getLineTotal } from '../utils/cartItems';
 import { PRODUCTS } from '../data/products';
 
 export default function Cart() {
@@ -36,9 +36,8 @@ export default function Cart() {
 
   const [couponText, setCouponText] = useState('');
 
-  const freeDeliveryThreshold = 349;
-  const remainingForFreeDelivery = Math.max(0, freeDeliveryThreshold - subtotal);
-  const freeDeliveryProgress = Math.min(100, (subtotal / freeDeliveryThreshold) * 100);
+  const remainingForFreeDelivery = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
+  const freeDeliveryProgress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
 
   // Suggested snack/drink add-ons not yet in cart
   const suggestedAddons = PRODUCTS.filter(

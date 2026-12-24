@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
+import ScrollToTop from './components/ScrollToTop';
 import LocationModal from './components/LocationModal';
 
 // Pages
@@ -34,6 +35,7 @@ function ToastContainer() {
 function AppContent() {
   return (
     <div className="app-shell">
+      <ScrollToTop />
       <Navbar />
 
       <main className="main-content">
@@ -45,7 +47,7 @@ function AppContent() {
           <Route path="/order-tracking" element={<OrderTracking />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/favorites" element={<Favorites />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/" replace state={{ keepScroll: true }} />} />
         </Routes>
       </main>
 

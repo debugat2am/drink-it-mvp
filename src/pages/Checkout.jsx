@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { getLineTotal } from '../utils/cartItems';
+import { validateCheckout } from '../utils/checkoutForm';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -32,11 +33,13 @@ export default function Checkout() {
   } = useCart();
 
   // Form states
-  const [recipientName, setRecipientName] = useState('Ayush Sharma');
-  const [contactNumber, setContactNumber] = useState('+91 98765 43210');
-  const [roomDetails, setRoomDetails] = useState('Room 304, 3rd Floor (Near Elevators)');
-  const [deliveryNote, setDeliveryNote] = useState('Please leave with hostel guard if not reachable');
+  const [recipientName, setRecipientName] = useState('');
+  const [contactNumber, setContactNumber] = useState('');
+  const [roomDetails, setRoomDetails] = useState('');
+  const [deliveryNote, setDeliveryNote] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('upi'); // 'upi', 'card', 'cod'
+
+  const [errors, setErrors] = useState({});
 
   // Post-order success state
   const [placedOrder, setPlacedOrder] = useState(null);
@@ -64,12 +67,21 @@ export default function Checkout() {
   const handlePlaceOrder = (e) => {
     e.preventDefault();
     if (hasSubmittedRef.current) return;
+
+    const nextErrors = validateCheckout({ recipientName, contactNumber, roomDetails });
+    setErrors(nextErrors);
+    const firstInvalidField = Object.keys(nextErrors)[0];
+    if (firstInvalidField) {
+      document.getElementById(firstInvalidField).focus();
+      return;
+    }
     hasSubmittedRef.current = true;
 
-    const fullAddress = `${currentLocation.name}, ${roomDetails}`;
+    const fullAddress = `${currentLocation.name}, ${roomDetails.trim()}`;
     const newOrder = placeDemoOrder({
+      recipientName: recipientName.trim(),
       deliveryAddress: fullAddress,
-      contactNumber,
+      contactNumber: contactNumber.trim(),
       paymentMethod: 
         paymentMethod === 'upi' ? 'UPI (GPay / PhonePe / Paytm)' :
         paymentMethod === 'card' ? 'Credit / Debit Card (Demo)' : 
@@ -78,6 +90,7 @@ export default function Checkout() {
     });
 
     setPlacedOrder(newOrder);
+    window.scrollTo(0, 0);
   };
 
   // SUCCESS SCREEN
@@ -117,7 +130,7 @@ export default function Checkout() {
               </div>
               <div className="summary-detail-row">
                 <span className="detail-lbl">Delivery Location:</span>
-                <span className="detail-val">{placedOrder.deliveryAddress}</span>
+                <span className="detail-val">{placedOrder.recipientName}, {placedOrder.deliveryAddress}</span>
               </div>
               <div className="summary-detail-row">
                 <span className="detail-lbl">Payment Mode:</span>
@@ -180,7 +193,7 @@ export default function Checkout() {
           Complete your delivery details and test our quick-order flow.
         </p>
 
-        <form onSubmit={handlePlaceOrder} className="checkout-grid">
+        <form onSubmit={handlePlaceOrder} className="checkout-grid" noValidate>
           
           {/* Left Column: Delivery & Payment Details */}
           <div className="checkout-forms-col">
@@ -211,46 +224,64 @@ export default function Checkout() {
 
                 <div className="form-row-2col">
                   <div className="form-group">
-                    <label className="form-label">Recipient Name</label>
+                    <label className="form-label" htmlFor="recipientName">Recipient Name</label>
                     <div className="input-with-icon">
                       <User size={16} color="#64748B" />
                       <input 
                         type="text" 
                         required
+                        id="recipientName"
+                        aria-invalid={Boolean(errors.recipientName)}
+                        aria-describedby={errors.recipientName ? 'recipientName-error' : undefined}
                         value={recipientName}
                         onChange={(e) => setRecipientName(e.target.value)}
                         className="form-input"
                         placeholder="Your Name"
                       />
                     </div>
+                    {errors.recipientName && (
+                      <p className="form-error" id="recipientName-error" role="alert">{errors.recipientName}</p>
+                    )}
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">Contact Number (For updates)</label>
+                    <label className="form-label" htmlFor="contactNumber">Contact Number (For updates)</label>
                     <div className="input-with-icon">
                       <Phone size={16} color="#64748B" />
                       <input 
                         type="tel" 
                         required
+                        id="contactNumber"
+                        aria-invalid={Boolean(errors.contactNumber)}
+                        aria-describedby={errors.contactNumber ? 'contactNumber-error' : undefined}
                         value={contactNumber}
                         onChange={(e) => setContactNumber(e.target.value)}
                         className="form-input"
                         placeholder="+91 98765 43210"
                       />
                     </div>
+                    {errors.contactNumber && (
+                      <p className="form-error" id="contactNumber-error" role="alert">{errors.contactNumber}</p>
+                    )}
                   </div>
                 </div>
 
                 <div className="form-group">
-                  <label className="form-label">Specific Room / Desk / Landmark</label>
+                  <label className="form-label" htmlFor="roomDetails">Specific Room / Desk / Landmark</label>
                   <input 
                     type="text" 
                     required
+                    id="roomDetails"
+                    aria-invalid={Boolean(errors.roomDetails)}
+                    aria-describedby={errors.roomDetails ? 'roomDetails-error' : undefined}
                     value={roomDetails}
                     onChange={(e) => setRoomDetails(e.target.value)}
                     className="form-input"
                     placeholder="e.g. Room 204, Block C or 4th Floor Tech Desk"
                   />
+                  {errors.roomDetails && (
+                    <p className="form-error" id="roomDetails-error" role="alert">{errors.roomDetails}</p>
+                  )}
                 </div>
 
                 <div className="form-group">
@@ -373,7 +404,7 @@ export default function Checkout() {
                     <div className="checkout-item-name-col">
                       <span className="checkout-item-title">{item.product.name}</span>
                       <span className="checkout-item-store">{item.product.store}</span>
-                      <span className="checkout-item-store">
+                      <span className="checkout-item-store checkout-item-options">
                         {item.options.size} • {item.options.ice} • {item.options.sugar}
                       </span>
                     </div>

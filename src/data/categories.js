@@ -67,7 +67,7 @@ export const CATEGORIES = [
     name: 'Water',
     tagline: 'Alkaline, sparkling & natural spring',
     icon: 'Droplets',
-    image: 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=600&q=80',
+    image: '/images/drinks/mineral-water.jpg',
     color: '#29B6F6',
     itemCount: '6 nearby'
   },

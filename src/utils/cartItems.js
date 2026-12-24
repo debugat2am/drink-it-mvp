@@ -6,6 +6,8 @@ const SIZE_PRICE_ADJUSTMENTS = {
 
 const MIN_UNIT_PRICE = 20;
 
+export const FREE_DELIVERY_THRESHOLD = 349;
+
 export const SIZE_OPTIONS = Object.keys(SIZE_PRICE_ADJUSTMENTS);
 
 export function getUnitPrice(product, size) {

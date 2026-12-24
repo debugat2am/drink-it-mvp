@@ -11,7 +11,7 @@ import {
   Sparkles 
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { getLineTotal } from '../utils/cartItems';
+import { FREE_DELIVERY_THRESHOLD, getLineTotal } from '../utils/cartItems';
 
 export default function CartDrawer() {
   const navigate = useNavigate();
@@ -48,9 +48,8 @@ export default function CartDrawer() {
     navigate('/checkout');
   };
 
-  const freeDeliveryThreshold = 349;
-  const remainingForFreeDelivery = Math.max(0, freeDeliveryThreshold - subtotal);
-  const freeDeliveryProgress = Math.min(100, (subtotal / freeDeliveryThreshold) * 100);
+  const remainingForFreeDelivery = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
+  const freeDeliveryProgress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
 
   return (
     <div className="modal-backdrop" onClick={() => setIsCartDrawerOpen(false)}>

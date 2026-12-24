@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { 
   Search, 
   SlidersHorizontal, 
@@ -13,19 +13,34 @@ import { CATEGORIES } from '../data/categories';
 import { OCCASIONS } from '../utils/recommendations';
 import ProductCard from '../components/ProductCard';
 
+const CATEGORY_NAMES = Object.fromEntries(CATEGORIES.map((cat) => [cat.id, cat.name]));
+
+// Lowercase and remove accents, so "frappe" matches "Frappé"
+const normalizeText = (text) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+const getSearchText = (product) => normalizeText(
+  [product.name, product.store, CATEGORY_NAMES[product.category], product.description, ...product.tags].join(' ')
+);
+
+// Links to Explore set the filters, so start fresh on every navigation
 export default function Explore() {
+  const location = useLocation();
+  return <ExploreCatalog key={location.key} />;
+}
+
+function ExploreCatalog() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Read initial query params
   const categoryParam = searchParams.get('category') || 'all';
   const searchParam = searchParams.get('search') || '';
   const moodParam = searchParams.get('mood') || 'all';
-  const initialFilter = searchParams.get('filter') || 'all';
 
   // State
   const [searchQuery, setSearchQuery] = useState(searchParam);
   const [selectedCategory, setSelectedCategory] = useState(categoryParam);
   const [selectedMood, setSelectedMood] = useState(moodParam);
+  const [bestsellersOnly, setBestsellersOnly] = useState(searchParams.get('filter') === 'bestseller');
   const [selectedRating, setSelectedRating] = useState('all'); // 'all', '4.5', '4.7'
   const [maxDeliveryTime, setMaxDeliveryTime] = useState('all'); // 'all', '12', '15'
   const [maxPrice, setMaxPrice] = useState(250); // Slider up to 250
@@ -37,12 +52,7 @@ export default function Explore() {
     return PRODUCTS.filter((product) => {
       // 1. Text Search matching
       if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase().trim();
-        const matchesName = product.name.toLowerCase().includes(query);
-        const matchesStore = product.store.toLowerCase().includes(query);
-        const matchesDesc = product.description.toLowerCase().includes(query);
-        const matchesTags = product.tags.some((t) => t.toLowerCase().includes(query));
-        if (!matchesName && !matchesStore && !matchesDesc && !matchesTags) return false;
+        if (!getSearchText(product).includes(normalizeText(searchQuery.trim()))) return false;
       }
 
       // 2. Category filter
@@ -55,8 +65,8 @@ export default function Explore() {
         if (!product.occasions || !product.occasions.includes(selectedMood)) return false;
       }
 
-      // 4. Bestseller URL tag filter
-      if (initialFilter === 'bestseller') {
+      // 4. Bestseller filter
+      if (bestsellersOnly) {
         if (!product.tags || !product.tags.includes('Bestseller')) return false;
       }
 
@@ -84,12 +94,13 @@ export default function Explore() {
       // Default: recommended / popularity
       return b.reviews - a.reviews;
     });
-  }, [searchQuery, selectedCategory, selectedMood, selectedRating, maxDeliveryTime, maxPrice, sortBy, initialFilter]);
+  }, [searchQuery, selectedCategory, selectedMood, selectedRating, maxDeliveryTime, maxPrice, sortBy, bestsellersOnly]);
 
   const resetAllFilters = () => {
     setSearchQuery('');
     setSelectedCategory('all');
     setSelectedMood('all');
+    setBestsellersOnly(false);
     setSelectedRating('all');
     setMaxDeliveryTime('all');
     setMaxPrice(250);
@@ -101,6 +112,7 @@ export default function Explore() {
     searchQuery !== '' || 
     selectedCategory !== 'all' || 
     selectedMood !== 'all' || 
+    bestsellersOnly || 
     selectedRating !== 'all' || 
     maxDeliveryTime !== 'all' || 
     maxPrice < 250 || 
@@ -206,6 +218,18 @@ export default function Explore() {
               </select>
             </div>
 
+            {/* Filter Group: Bestsellers */}
+            <div className="filter-group">
+              <label className="filter-checkbox-label">
+                <input
+                  type="checkbox"
+                  checked={bestsellersOnly}
+                  onChange={(e) => setBestsellersOnly(e.target.checked)}
+                />
+                Bestsellers only
+              </label>
+            </div>
+
             {/* Filter Group: Maximum Price Slider */}
             <div className="filter-group">
               <div className="filter-label-row">
@@ -287,8 +311,11 @@ export default function Explore() {
             <div className="catalog-controls-bar">
               <div className="results-count-text">
                 Showing <strong>{filteredProducts.length}</strong> {filteredProducts.length === 1 ? 'beverage' : 'beverages'}
+                {bestsellersOnly && (
+                  <span className="results-filter-tag">Bestsellers</span>
+                )}
                 {selectedCategory !== 'all' && (
-                  <span className="results-filter-tag">in {selectedCategory}</span>
+                  <span className="results-filter-tag">in {CATEGORY_NAMES[selectedCategory] ?? selectedCategory}</span>
                 )}
                 {selectedMood !== 'all' && (
                   <span className="results-filter-tag">for {selectedMood}</span>
