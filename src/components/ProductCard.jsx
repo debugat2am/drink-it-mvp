@@ -14,7 +14,10 @@ export default function ProductCard({ product }) {
 
   const [imgError, setImgError] = useState(false);
 
-  const cartItem = cart.find((item) => item.product.id === product.id);
+  // The card shows the total across all versions; +/- changes the last version in the cart
+  const cartItems = cart.filter((item) => item.product.id === product.id);
+  const cartItem = cartItems.at(-1);
+  const cartQuantity = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const favorited = isFavorite(product.id);
 
   const getBadgeClass = (tag) => {
@@ -120,15 +123,15 @@ export default function ProductCard({ product }) {
               <div className="cart-qty-pill card-action-btn" onClick={(e) => e.stopPropagation()}>
                 <button 
                   className="qty-btn"
-                  onClick={() => updateQuantity(product.id, -1)}
+                  onClick={() => updateQuantity(cartItem.id, -1)}
                   aria-label="Decrease quantity"
                 >
                   <Minus size={13} />
                 </button>
-                <span className="qty-number">{cartItem.quantity}</span>
+                <span className="qty-number">{cartQuantity}</span>
                 <button 
                   className="qty-btn"
-                  onClick={() => updateQuantity(product.id, 1)}
+                  onClick={() => updateQuantity(cartItem.id, 1)}
                   aria-label="Increase quantity"
                 >
                   <Plus size={13} />

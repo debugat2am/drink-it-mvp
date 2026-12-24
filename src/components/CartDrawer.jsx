@@ -11,6 +11,7 @@ import {
   Sparkles 
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { getLineTotal } from '../utils/cartItems';
 
 export default function CartDrawer() {
   const navigate = useNavigate();
@@ -121,7 +122,7 @@ export default function CartDrawer() {
           ) : (
             <div className="cart-items-list">
               {cart.map((item) => (
-                <div key={item.product.id} className="cart-drawer-item">
+                <div key={item.id} className="cart-drawer-item">
                   <img 
                     src={item.product.image} 
                     alt={item.product.name} 
@@ -133,12 +134,12 @@ export default function CartDrawer() {
                     <div className="cart-item-name">{item.product.name}</div>
                     {item.options && (
                       <div className="cart-item-specs">
-                        {item.options.size} • {item.options.ice}
+                        {item.options.size} • {item.options.ice} • {item.options.sugar}
                       </div>
                     )}
                     <div className="cart-item-price">
-                      ₹{item.product.price * item.quantity}
-                      <span className="cart-item-unit-price"> (₹{item.product.price} each)</span>
+                      ₹{getLineTotal(item)}
+                      <span className="cart-item-unit-price"> (₹{item.unitPrice} each)</span>
                     </div>
                   </div>
 
@@ -146,7 +147,7 @@ export default function CartDrawer() {
                     <div className="cart-qty-pill">
                       <button 
                         className="qty-btn"
-                        onClick={() => updateQuantity(item.product.id, -1)}
+                        onClick={() => updateQuantity(item.id, -1)}
                         aria-label="Decrease quantity"
                       >
                         <Minus size={12} />
@@ -154,7 +155,7 @@ export default function CartDrawer() {
                       <span className="qty-number">{item.quantity}</span>
                       <button 
                         className="qty-btn"
-                        onClick={() => updateQuantity(item.product.id, 1)}
+                        onClick={() => updateQuantity(item.id, 1)}
                         aria-label="Increase quantity"
                       >
                         <Plus size={12} />
@@ -163,7 +164,7 @@ export default function CartDrawer() {
 
                     <button 
                       className="cart-remove-item-btn"
-                      onClick={() => removeFromCart(item.product.id)}
+                      onClick={() => removeFromCart(item.id)}
                       title="Remove item"
                     >
                       <Trash2 size={14} />

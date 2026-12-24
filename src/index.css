@@ -55,7 +55,7 @@ body {
   padding-bottom: 70px; /* Space for mobile nav */
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1200px) {
   body {
     padding-bottom: 0;
   }
@@ -244,7 +244,7 @@ input, select, textarea {
   pointer-events: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1200px) {
   .toast-container {
     bottom: 24px;
   }
@@ -482,6 +482,7 @@ input, select, textarea {
   border-radius: var(--radius-full);
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--text-muted);
   transition: var(--transition);
 }
@@ -578,6 +579,46 @@ input, select, textarea {
 .mobile-hamburger-btn {
   padding: 6px;
   color: var(--text-main);
+}
+
+/* Compact navbar on phones */
+@media (max-width: 479px) {
+  .navbar-content,
+  .nav-left,
+  .nav-right {
+    gap: 8px;
+  }
+
+  .nav-left,
+  .location-pill-btn,
+  .location-text-col {
+    min-width: 0;
+  }
+
+  .brand-logo {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-tagline,
+  .location-icon-badge {
+    display: none;
+  }
+
+  .location-estimate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .location-chevron,
+  .nav-right {
+    flex-shrink: 0;
+  }
+
+  .cart-nav-btn {
+    padding: 8px 12px;
+  }
 }
 
 /* Mobile Dropdown */
@@ -2926,14 +2967,8 @@ input, select, textarea {
 
 .addons-grid {
   display: grid;
-  grid-template-columns: repeat(1, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 12px;
-}
-
-@media (min-width: 640px) {
-  .addons-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 .addon-card {
@@ -3932,6 +3967,7 @@ input, select, textarea {
 
 .order-history-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -4115,6 +4151,42 @@ input, select, textarea {
   gap: 8px;
 }
 
+/* Let page columns shrink to the screen instead of widening the page */
+.catalog-layout > *,
+.cart-page-grid > *,
+.checkout-grid > *,
+.sort-dropdown-wrapper,
+.sort-select {
+  min-width: 0;
+}
+
+.controls-right-actions {
+  max-width: 100%;
+}
+
+@media (max-width: 479px) {
+  .cart-row {
+    flex-wrap: wrap;
+  }
+
+  .cart-row-info {
+    flex: 1 1 120px;
+  }
+
+  .cart-row-qty-controls {
+    margin-left: auto;
+  }
+
+  .evaluator-tracker-controls,
+  .section-head-between {
+    flex-wrap: wrap;
+  }
+
+  .recommendation-bottom-cta .btn {
+    white-space: normal;
+  }
+}
+
 /* Responsive Utilities */
 @media (max-width: 767px) {
   .hide-on-mobile {
@@ -4124,6 +4196,26 @@ input, select, textarea {
 
 @media (min-width: 768px) {
   .hide-on-desktop {
+    display: none !important;
+  }
+}
+
+/* The full navbar needs about 1200px; below that, use the menu button and bottom bar */
+@media (max-width: 1199px) {
+  .nav-desktop-only {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .nav-mobile-only {
+    display: none !important;
+  }
+}
+
+/* Must match the width where .filters-sidebar becomes a fixed column */
+@media (min-width: 992px) {
+  .hide-with-filter-sidebar {
     display: none !important;
   }
 }

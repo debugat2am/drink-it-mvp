@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   MapPin, 
@@ -15,6 +15,7 @@ import {
   Info
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { getLineTotal } from '../utils/cartItems';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -39,6 +40,8 @@ export default function Checkout() {
 
   // Post-order success state
   const [placedOrder, setPlacedOrder] = useState(null);
+  // A ref updates immediately, so repeat clicks are blocked before the next render
+  const hasSubmittedRef = useRef(false);
 
   // If user visits /checkout with empty cart and hasn't just placed an order
   if (cart.length === 0 && !placedOrder) {
@@ -60,6 +63,8 @@ export default function Checkout() {
 
   const handlePlaceOrder = (e) => {
     e.preventDefault();
+    if (hasSubmittedRef.current) return;
+    hasSubmittedRef.current = true;
 
     const fullAddress = `${currentLocation.name}, ${roomDetails}`;
     const newOrder = placeDemoOrder({
@@ -363,14 +368,17 @@ export default function Checkout() {
 
               <div className="checkout-items-preview">
                 {cart.map((item) => (
-                  <div key={item.product.id} className="checkout-item-line">
+                  <div key={item.id} className="checkout-item-line">
                     <div className="checkout-item-qty">{item.quantity}x</div>
                     <div className="checkout-item-name-col">
                       <span className="checkout-item-title">{item.product.name}</span>
                       <span className="checkout-item-store">{item.product.store}</span>
+                      <span className="checkout-item-store">
+                        {item.options.size} • {item.options.ice} • {item.options.sugar}
+                      </span>
                     </div>
                     <div className="checkout-item-total">
-                      ₹{item.product.price * item.quantity}
+                      ₹{getLineTotal(item)}
                     </div>
                   </div>
                 ))}

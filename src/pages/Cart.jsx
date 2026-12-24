@@ -8,9 +8,11 @@ import {
   Tag, 
   Sparkles, 
   MapPin, 
-  ArrowLeft 
+  ArrowLeft,
+  ShieldCheck
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { getLineTotal } from '../utils/cartItems';
 import { PRODUCTS } from '../data/products';
 
 export default function Cart() {
@@ -132,7 +134,7 @@ export default function Cart() {
 
               <div className="cart-table">
                 {cart.map((item) => (
-                  <div key={item.product.id} className="cart-row">
+                  <div key={item.id} className="cart-row">
                     <img 
                       src={item.product.image} 
                       alt={item.product.name} 
@@ -148,7 +150,7 @@ export default function Cart() {
                         </div>
                       )}
                       <div className="cart-row-price-mobile hide-on-desktop">
-                        ₹{item.product.price * item.quantity}
+                        ₹{getLineTotal(item)}
                       </div>
                     </div>
 
@@ -156,7 +158,7 @@ export default function Cart() {
                       <div className="cart-qty-pill">
                         <button 
                           className="qty-btn"
-                          onClick={() => updateQuantity(item.product.id, -1)}
+                          onClick={() => updateQuantity(item.id, -1)}
                           aria-label="Decrease quantity"
                         >
                           <Minus size={13} />
@@ -164,7 +166,7 @@ export default function Cart() {
                         <span className="qty-number">{item.quantity}</span>
                         <button 
                           className="qty-btn"
-                          onClick={() => updateQuantity(item.product.id, 1)}
+                          onClick={() => updateQuantity(item.id, 1)}
                           aria-label="Increase quantity"
                         >
                           <Plus size={13} />
@@ -173,7 +175,7 @@ export default function Cart() {
 
                       <button 
                         className="cart-row-delete-btn"
-                        onClick={() => removeFromCart(item.product.id)}
+                        onClick={() => removeFromCart(item.id)}
                         aria-label="Delete item"
                       >
                         <Trash2 size={16} />
@@ -181,7 +183,7 @@ export default function Cart() {
                     </div>
 
                     <div className="cart-row-total-price hide-on-mobile">
-                      ₹{item.product.price * item.quantity}
+                      ₹{getLineTotal(item)}
                     </div>
                   </div>
                 ))}

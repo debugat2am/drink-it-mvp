@@ -19,7 +19,7 @@ export default function Orders() {
 
   const handleReorder = (order) => {
     order.items.forEach((item) => {
-      addToCart(item.product, item.quantity, item.options);
+      addToCart(item.product, item.quantity, item.options, item.unitPrice);
     });
     setIsCartDrawerOpen(true);
   };

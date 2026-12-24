@@ -97,7 +97,7 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Navigation Links */}
-            <nav className="nav-center hide-on-mobile">
+            <nav className="nav-center nav-desktop-only">
               <Link to="/" className={`nav-link ${isActive('/') ? 'active' : ''}`}>
                 Home
               </Link>
@@ -125,7 +125,7 @@ export default function Navbar() {
             <div className="nav-right">
               <Link 
                 to="/explore" 
-                className="btn btn-secondary btn-sm hide-on-mobile"
+                className="btn btn-secondary btn-sm nav-desktop-only"
                 style={{ borderRadius: '12px', fontSize: '0.85rem' }}
               >
                 <Sparkles size={14} color="#FF5722" />
@@ -145,7 +145,7 @@ export default function Navbar() {
                     <span className="cart-count-bubble">{totalItemCount}</span>
                   )}
                 </div>
-                <div className="cart-nav-text hide-on-mobile">
+                <div className="cart-nav-text nav-desktop-only">
                   <span className="cart-nav-label">Cart</span>
                   <span className="cart-nav-price">₹{subtotal}</span>
                 </div>
@@ -153,7 +153,7 @@ export default function Navbar() {
 
               {/* Mobile Menu Hamburger */}
               <button 
-                className="mobile-hamburger-btn hide-on-desktop"
+                className="mobile-hamburger-btn nav-mobile-only"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle navigation menu"
               >
@@ -166,7 +166,7 @@ export default function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="mobile-drawer-menu hide-on-desktop">
+          <div className="mobile-drawer-menu nav-mobile-only">
             <div className="mobile-drawer-header">
               <div className="mobile-location-row" onClick={() => { setIsLocationModalOpen(true); setMobileMenuOpen(false); }}>
                 <MapPin size={16} color="#FF5722" />
@@ -203,7 +203,7 @@ export default function Navbar() {
       </header>
 
       {/* Mobile Bottom Navigation Bar for Mobile-First experience */}
-      <nav className="mobile-bottom-bar hide-on-desktop">
+      <nav className="mobile-bottom-bar nav-mobile-only">
         <Link to="/" className={`bottom-bar-item ${isActive('/') ? 'active' : ''}`}>
           <Coffee size={20} />
           <span>Home</span>

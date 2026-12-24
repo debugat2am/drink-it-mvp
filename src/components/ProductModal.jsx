@@ -14,8 +14,15 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { SIZE_OPTIONS, getUnitPrice } from '../utils/cartItems';
 
+// Mounted only while open, so every popup starts with default options
 export default function ProductModal() {
+  const { activeProduct } = useCart();
+  return activeProduct ? <ProductModalContent key={activeProduct.id} /> : null;
+}
+
+function ProductModalContent() {
   const { 
     activeProduct, 
     setActiveProduct, 
@@ -30,13 +37,9 @@ export default function ProductModal() {
   const [sugar, setSugar] = useState('Normal Sweet');
   const [imgError, setImgError] = useState(false);
 
-  if (!activeProduct) return null;
-
   const favorited = isFavorite(activeProduct.id);
 
-  // Price adjuster based on size
-  const sizeMultiplier = size === 'Large (+₹40)' ? 40 : size === 'Small (-₹20)' ? -20 : 0;
-  const unitPrice = Math.max(20, activeProduct.price + sizeMultiplier);
+  const unitPrice = getUnitPrice(activeProduct, size);
   const itemTotal = unitPrice * quantity;
 
   const handleAddToCart = () => {
@@ -44,9 +47,8 @@ export default function ProductModal() {
       size,
       ice,
       sugar
-    });
+    }, unitPrice);
     setActiveProduct(null);
-    setQuantity(1);
   };
 
   return (
@@ -168,7 +170,7 @@ export default function ProductModal() {
               <div className="custom-option-group">
                 <label className="custom-label">Select Serving Size</label>
                 <div className="custom-chips">
-                  {['Small (-₹20)', 'Regular', 'Large (+₹40)'].map((opt) => (
+                  {SIZE_OPTIONS.map((opt) => (
                     <button
                       key={opt}
                       type="button"

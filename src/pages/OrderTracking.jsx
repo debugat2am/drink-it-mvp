@@ -17,6 +17,7 @@ import {
   ThermometerSnowflake
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { getLineTotal } from '../utils/cartItems';
 
 const STAGES = [
   {
@@ -283,10 +284,15 @@ export default function OrderTracking() {
                       <div>
                         <div className="receipt-item-name">{item.product.name}</div>
                         <div className="receipt-item-store">{item.product.store}</div>
+                        {item.options && (
+                          <div className="receipt-item-store">
+                            {item.options.size} • {item.options.ice} • {item.options.sugar}
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className="receipt-item-price">
-                      ₹{item.product.price * item.quantity}
+                      ₹{getLineTotal(item)}
                     </div>
                   </div>
                 ))}

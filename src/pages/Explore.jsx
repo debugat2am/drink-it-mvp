@@ -180,7 +180,7 @@ export default function Explore() {
                   </button>
                 )}
                 <button 
-                  className="hide-on-desktop modal-close-btn"
+                  className="hide-with-filter-sidebar modal-close-btn"
                   onClick={() => setIsMobileFilterOpen(false)}
                 >
                   <X size={18} />
@@ -298,7 +298,7 @@ export default function Explore() {
               <div className="controls-right-actions">
                 {/* Mobile Filter Toggle */}
                 <button 
-                  className="btn btn-secondary btn-sm hide-on-desktop mobile-filter-trigger"
+                  className="btn btn-secondary btn-sm hide-with-filter-sidebar mobile-filter-trigger"
                   onClick={() => setIsMobileFilterOpen(true)}
                   aria-label="Open filter settings"
                 >

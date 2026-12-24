@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { LOCATIONS } from '../data/locations';
 import { PRODUCTS } from '../data/products';
+import { createCartItem, getLineTotal } from '../utils/cartItems';
 
 const CartContext = createContext();
 
@@ -17,7 +18,12 @@ export function CartProvider({ children }) {
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.CART);
-      return saved ? JSON.parse(saved) : [];
+      // Carts saved by older versions have no id or unitPrice, so rebuild each line
+      return saved
+        ? JSON.parse(saved).map((item) =>
+            createCartItem(item.product, item.quantity, item.options, item.unitPrice)
+          )
+        : [];
     } catch {
       return [];
     }
@@ -117,39 +123,24 @@ export function CartProvider({ children }) {
     }, 2800);
   };
 
-  const addToCart = (product, quantity = 1, options = {}) => {
+  const addToCart = (product, quantity = 1, options = {}, unitPrice) => {
     setCart((prev) => {
-      const existingIndex = prev.findIndex((item) => item.product.id === product.id);
-      if (existingIndex > -1) {
-        const next = [...prev];
-        next[existingIndex] = {
-          ...next[existingIndex],
-          quantity: next[existingIndex].quantity + quantity,
-          options: { ...next[existingIndex].options, ...options }
-        };
-        return next;
+      const newItem = createCartItem(product, quantity, options, unitPrice);
+      if (prev.some((item) => item.id === newItem.id)) {
+        return prev.map((item) =>
+          item.id === newItem.id ? { ...item, quantity: item.quantity + quantity } : item
+        );
       }
-      return [
-        ...prev,
-        {
-          product,
-          quantity,
-          options: {
-            size: options.size || 'Regular',
-            ice: options.ice || 'Standard Ice',
-            sugar: options.sugar || 'Normal Sweet'
-          }
-        }
-      ];
+      return [...prev, newItem];
     });
     showToast(`Added ${product.name} to cart!`);
   };
 
-  const updateQuantity = (productId, delta) => {
+  const updateQuantity = (itemId, delta) => {
     setCart((prev) => {
       return prev
         .map((item) => {
-          if (item.product.id === productId) {
+          if (item.id === itemId) {
             const nextQty = item.quantity + delta;
             return nextQty > 0 ? { ...item, quantity: nextQty } : null;
           }
@@ -159,8 +150,8 @@ export function CartProvider({ children }) {
     });
   };
 
-  const removeFromCart = (productId) => {
-    setCart((prev) => prev.filter((item) => item.product.id !== productId));
+  const removeFromCart = (itemId) => {
+    setCart((prev) => prev.filter((item) => item.id !== itemId));
     showToast('Item removed from cart', 'info');
   };
 
@@ -184,7 +175,7 @@ export function CartProvider({ children }) {
   const isFavorite = (productId) => favorites.includes(productId);
 
   // Cart calculations
-  const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const subtotal = cart.reduce((sum, item) => sum + getLineTotal(item), 0);
   const totalItemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   // Free delivery over ₹349, else ₹25
   const deliveryFee = subtotal > 349 || subtotal === 0 ? 0 : 25;
