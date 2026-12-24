@@ -661,6 +661,10 @@ button:disabled {
 
 /* Mobile Dropdown */
 .mobile-drawer-menu {
+  /* Leaves room for the navbar and the bottom bar */
+  max-height: calc(100vh - 136px);
+  max-height: calc(100dvh - 136px);
+  overflow-y: auto;
   background: white;
   border-top: 1px solid var(--border);
   padding: 16px;
@@ -4378,6 +4382,14 @@ button:disabled {
   .modal-add-btn {
     padding: 12px;
     font-size: 0.85rem;
+  }
+}
+
+/* Easier to tap on touch screens */
+@media (pointer: coarse) {
+  .qty-btn {
+    width: 32px;
+    height: 32px;
   }
 }
 
