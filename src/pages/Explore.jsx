@@ -319,7 +319,7 @@ function ExploreCatalog() {
           </aside>
 
           {/* Products Content Area */}
-          <main className="catalog-products-col">
+          <div className="catalog-products-col">
             
             {/* Control Bar: Result Count + Mobile Filter Button + Sort Select */}
             <div className="catalog-controls-bar">
@@ -386,7 +386,7 @@ function ExploreCatalog() {
               </div>
             )}
 
-          </main>
+          </div>
 
         </div>
 

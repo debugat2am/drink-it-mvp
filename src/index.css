@@ -4396,6 +4396,13 @@ button:disabled {
   }
 }
 
+/* Wrap long text people type at checkout, such as a pasted map link */
+.detail-val,
+.order-dest-text,
+.courier-address-box {
+  overflow-wrap: anywhere;
+}
+
 /* Easier to tap on touch screens */
 @media (pointer: coarse) {
   .qty-btn {
