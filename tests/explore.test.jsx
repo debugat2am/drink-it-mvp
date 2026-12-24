@@ -29,3 +29,23 @@ it('leaves Explore with one Back press after resetting the filters panel', async
   window.history.back();
   await waitFor(() => expect(window.location.hash).toBe('#/'));
 });
+
+it('keeps the filters panel open when it is reopened right after a reset', async () => {
+  window.location.hash = '/';
+  render(<App />);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('link', { name: /View all drinks for/ }));
+  await user.click(screen.getByRole('button', { name: 'Open filter settings' }));
+  await waitFor(() => expect(window.history.state?.isPopup).toBe(true));
+
+  // Reopen as soon as the browser has stepped back, before the page updates
+  const openButton = screen.getByRole('button', { name: 'Open filter settings' });
+  window.addEventListener('popstate', () => openButton.click(), { once: true });
+  await user.click(screen.getByRole('button', { name: 'Reset' }));
+
+  await waitFor(() => expect(window.location.hash).toBe('#/explore'));
+  await waitFor(() => expect(window.history.state?.isPopup).toBe(true));
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  expect(document.querySelector('.filters-sidebar').className).toContain('mobile-visible');
+  expect(screen.getByLabelText('Craving or occasion').value).toBe('all');
+});
