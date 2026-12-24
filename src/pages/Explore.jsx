@@ -117,7 +117,15 @@ function ExploreCatalog() {
     setMaxDeliveryTime('all');
     setMaxPrice(250);
     setSortBy('recommended');
-    setSearchParams({}, { replace: true });
+    const clearUrl = () => setSearchParams({}, { replace: true });
+    if (isMobileFilterOpen) {
+      // Closing the panel steps back in history. Clear the URL after that, or
+      // the panel's entry becomes a second copy of this page.
+      window.addEventListener('popstate', clearUrl, { once: true });
+      setIsMobileFilterOpen(false);
+    } else {
+      clearUrl();
+    }
   };
 
   const hasActiveFilters = 
