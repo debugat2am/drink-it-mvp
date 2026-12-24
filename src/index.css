@@ -55,6 +55,15 @@ body {
   padding-bottom: 70px; /* Space for mobile nav */
 }
 
+/* Hold the page still behind an open popup, without a jump where the scrollbar was */
+body.popup-open {
+  overflow: hidden;
+}
+
+html:has(body.popup-open) {
+  scrollbar-gutter: stable;
+}
+
 @media (min-width: 1200px) {
   body {
     padding-bottom: 0;
@@ -238,10 +247,12 @@ input, select, textarea {
 .toast-container {
   position: fixed;
   bottom: 80px;
+  left: 24px;
   right: 24px;
   z-index: 1000;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
   pointer-events: none;
 }
