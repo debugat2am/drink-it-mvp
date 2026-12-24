@@ -206,6 +206,7 @@ export default function CartDrawer() {
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
                       className="coupon-input"
+                      aria-label="Promo code"
                     />
                     <button type="submit" className="coupon-btn">
                       Apply

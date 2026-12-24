@@ -153,6 +153,7 @@ function ExploreCatalog() {
               onChange={(e) => setSearchQuery(e.target.value)}
               className="explore-search-input"
               id="explore-search-input"
+              aria-label="Search drinks"
             />
             {searchQuery && (
               <button 

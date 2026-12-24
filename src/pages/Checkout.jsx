@@ -288,9 +288,10 @@ export default function Checkout() {
                 </div>
 
                 <div className="form-group">
-                  <label className="form-label">Delivery Notes / Spill Prevention Request (Optional)</label>
+                  <label className="form-label" htmlFor="deliveryNote">Delivery Notes / Spill Prevention Request (Optional)</label>
                   <input 
                     type="text" 
+                    id="deliveryNote"
                     value={deliveryNote}
                     onChange={(e) => setDeliveryNote(e.target.value)}
                     className="form-input"

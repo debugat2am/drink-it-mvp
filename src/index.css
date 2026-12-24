@@ -1575,7 +1575,7 @@ button:disabled {
 }
 
 .rating-count {
-  color: #94A3B8;
+  color: var(--text-muted);
   font-weight: 500;
   font-size: 0.72rem;
 }
@@ -1656,13 +1656,13 @@ button:disabled {
 
 .card-price-original {
   font-size: 0.8rem;
-  color: #94A3B8;
+  color: var(--text-muted);
   text-decoration: line-through;
 }
 
 .card-volume-info {
   font-size: 0.7rem;
-  color: #94A3B8;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -2080,7 +2080,7 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   font-size: 0.72rem;
-  color: #94A3B8;
+  color: var(--text-muted);
   margin-top: 4px;
 }
 
@@ -2578,7 +2578,7 @@ button:disabled {
 .loc-partner-preview {
   display: block;
   font-size: 0.72rem;
-  color: #94A3B8;
+  color: var(--text-muted);
 }
 
 .modal-footer-note {
@@ -2752,7 +2752,7 @@ button:disabled {
 .cart-item-unit-price {
   font-weight: 400;
   font-size: 0.72rem;
-  color: #94A3B8;
+  color: var(--text-muted);
 }
 
 .cart-item-controls {
@@ -3430,7 +3430,7 @@ button:disabled {
 
 .checkout-item-store {
   font-size: 0.72rem;
-  color: #94A3B8;
+  color: var(--text-muted);
 }
 
 .checkout-item-total {
@@ -3899,7 +3899,7 @@ button:disabled {
 
 .receipt-item-store {
   font-size: 0.7rem;
-  color: #94A3B8;
+  color: var(--text-muted);
 }
 
 .receipt-item-price {
@@ -3991,7 +3991,7 @@ button:disabled {
 
 .order-date {
   font-size: 0.78rem;
-  color: #94A3B8;
+  color: var(--text-muted);
 }
 
 .order-history-status-col {

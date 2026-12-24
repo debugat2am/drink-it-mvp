@@ -74,6 +74,7 @@ export default function LocationModal() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="location-search-input"
+            aria-label="Search delivery locations"
             data-autofocus
           />
         </div>
