@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import ImageWithFallback from './ImageWithFallback';
+import Toast from './Toast';
 import { usePopup } from '../hooks/usePopup';
 import { FREE_DELIVERY_THRESHOLD, formatOptions, getLineTotal } from '../utils/cartItems';
 
@@ -258,6 +259,8 @@ export default function CartDrawer() {
         </div>
 
         {/* Drawer Footer CTA */}
+        <Toast inDrawer />
+
         {cart.length > 0 && (
           <div className="drawer-footer">
             <button 

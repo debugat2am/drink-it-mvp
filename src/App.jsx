@@ -1,6 +1,6 @@
 import React from 'react';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { CartProvider, useCart } from './context/CartContext';
+import { CartProvider } from './context/CartContext';
 
 // Components
 import Navbar from './components/Navbar';
@@ -9,6 +9,7 @@ import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import ScrollToTop from './components/ScrollToTop';
 import LocationModal from './components/LocationModal';
+import Toast from './components/Toast';
 
 // Pages
 import Home from './pages/Home';
@@ -18,19 +19,6 @@ import Checkout from './pages/Checkout';
 import OrderTracking from './pages/OrderTracking';
 import Orders from './pages/Orders';
 import Favorites from './pages/Favorites';
-
-function ToastContainer() {
-  const { toast } = useCart();
-  if (!toast) return null;
-
-  return (
-    <div className="toast-container">
-      <div className={`toast toast-${toast.type}`}>
-        <span>{toast.message}</span>
-      </div>
-    </div>
-  );
-}
 
 function AppContent() {
   return (
@@ -57,7 +45,7 @@ function AppContent() {
       <ProductModal />
       <CartDrawer />
       <LocationModal />
-      <ToastContainer />
+      <Toast />
     </div>
   );
 }
