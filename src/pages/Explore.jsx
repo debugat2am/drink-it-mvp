@@ -60,11 +60,12 @@ function ExploreCatalog() {
 
   // Filtering & Sorting logic
   const filteredProducts = useMemo(() => {
+    // Every word must match, in any order
+    const searchWords = normalizeText(searchQuery).split(/\s+/).filter(Boolean);
     return PRODUCTS.filter((product) => {
       // 1. Text Search matching
-      if (searchQuery.trim()) {
-        if (!getSearchText(product).includes(normalizeText(searchQuery.trim()))) return false;
-      }
+      const searchText = getSearchText(product);
+      if (!searchWords.every((word) => searchText.includes(word))) return false;
 
       // 2. Category filter
       if (selectedCategory !== 'all') {

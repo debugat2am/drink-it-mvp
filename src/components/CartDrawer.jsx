@@ -11,6 +11,7 @@ import {
   Sparkles 
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import ImageWithFallback from './ImageWithFallback';
 import { usePopup } from '../hooks/usePopup';
 import { FREE_DELIVERY_THRESHOLD, formatOptions, getLineTotal } from '../utils/cartItems';
 
@@ -21,6 +22,7 @@ export default function CartDrawer() {
     isCartDrawerOpen,
     setIsCartDrawerOpen,
     updateQuantity,
+    canAddMore,
     removeFromCart,
     subtotal,
     deliveryFee,
@@ -127,7 +129,7 @@ export default function CartDrawer() {
             <div className="cart-items-list">
               {cart.map((item) => (
                 <div key={item.id} className="cart-drawer-item">
-                  <img 
+                  <ImageWithFallback 
                     src={item.product.image} 
                     alt={item.product.name} 
                     className="cart-item-thumb" 
@@ -160,6 +162,7 @@ export default function CartDrawer() {
                       <button 
                         className="qty-btn"
                         onClick={() => updateQuantity(item.id, 1)}
+                        disabled={!canAddMore(item.product)}
                         aria-label="Increase quantity"
                       >
                         <Plus size={12} />

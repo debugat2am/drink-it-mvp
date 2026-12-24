@@ -40,7 +40,7 @@ Unlike general quick-commerce and food delivery aggregators where drinks are tre
 - **Brand Hero:** Featuring Drink It's slogan *"Your Craving. Delivered."* and headline *"Discover the drink you want, from nearby."*
 - **Live ETA Indicator:** Prototype delivery badge showing `~10–20 min (Prototype Estimate)`.
 - **Location Selector:** Interactive campus/office hub switcher (North Campus Hostel Block C, University Central Library, Tech Park Tower 3, WeWork Hub).
-- **Working Quick-Search:** Instant beverage search with direct query handoff to the catalog.
+- **Working Quick-Search:** Instant beverage search with direct query handoff to the catalog. Words match in any order.
 
 ### 2. ⚡ "What Are You Craving?" Smart Recommendation Engine
 - Deterministic, rule-based beverage pairing engine across 7 moods/occasions:
@@ -61,16 +61,16 @@ Unlike general quick-commerce and food delivery aggregators where drinks are tre
 ### 4. 🎛️ Interactive Product Customization Modal
 - High-resolution beverage imagery with automatic error-fallback handlers.
 - Custom serving sizes (`Small`, `Regular`, `Large (+₹40)`).
-- Ice/Temperature preferences (`No Ice`, `Less Ice`, `Standard Ice`, `Extra Chilled`).
+- Ice/Temperature preferences (`No Ice`, `Less Ice`, `Standard Ice`, `Extra Chilled`) for cold drinks.
 - Sweetness level adjustments (`Zero Sugar`, `Less Sweet 50%`, `Normal Sweet`, `Extra Sweet`).
 - Live subtotal calculations with instant Add-to-Cart controls.
 
 ### 5. 🛒 Real-Time Cart & Slide-Over Drawer
 - Real-time slide-over Cart Drawer accessible from the navigation bar.
 - Dedicated `/cart` review page.
-- Item quantity modifiers (`+` / `-`) and item removal.
-- **Free Delivery Progress Bar:** Unlocks free delivery above ₹349.
-- **Promo Coupon Engine:** Working promo codes (`DRINKIT50` for ₹50 off, `FIRSTDRINK` for ₹30 off).
+- Item quantity modifiers (`+` / `-`) and item removal, with a limit of 20 of each drink.
+- **Free Delivery Progress Bar:** Unlocks free delivery from ₹349.
+- **Promo Coupon Engine:** Working promo codes (`DRINKIT50` and `CAMPUS50` for ₹50 off, `FIRSTDRINK` for ₹30 off your first order only).
 - Transparent billing breakdown (Item subtotal, Delivery fee, Platform packaging fee, Coupon savings, Grand total).
 
 ### 6. 💳 Simulated Checkout Experience
@@ -109,8 +109,10 @@ Unlike general quick-commerce and food delivery aggregators where drinks are tre
 
 ```text
 DrinkIt/
+├── .github/workflows/ci.yml   # Runs lint, tests and build on pull requests and main
 ├── dist/                      # Production build output
-├── public/                    # Static assets
+├── public/
+│   └── images/drinks/         # Drink photos served by the app
 ├── src/
 │   ├── components/            # Reusable UI components
 │   │   ├── Navbar.jsx         # Sticky header with location picker, cart badge, mobile drawer
@@ -120,13 +122,21 @@ DrinkIt/
 │   │   ├── ProductModal.jsx   # Drink customization modal (size, ice, sweetness)
 │   │   ├── CartDrawer.jsx     # Slide-over cart drawer with coupons & free delivery bar
 │   │   ├── LocationModal.jsx  # Campus & tech park delivery hub selector
+│   │   ├── ImageWithFallback.jsx # Photo with a drink icon if it can't load
+│   │   ├── ErrorBoundary.jsx  # Message shown if the app crashes
+│   │   ├── ScrollToTop.jsx    # Scroll position when changing pages
 │   │   └── RecommendationSection.jsx # "What are you craving?" mood selector
 │   ├── context/
 │   │   └── CartContext.jsx    # Cart, orders, favorites, coupons & localStorage persistence
 │   ├── data/
 │   │   ├── products.js        # 20 realistic mock beverage products
 │   │   ├── categories.js      # 9 drink categories + regulated preview category
-│   │   └── locations.js       # Campus dorm, library, and tech park locations
+│   │   ├── coupons.js         # Promo codes and their rules
+│   │   ├── locations.js       # Campus dorm, library, and tech park locations
+│   │   └── roadmap.js         # Future roadmap items on the home page
+│   ├── hooks/
+│   │   ├── usePopup.js        # Esc, Back button, focus and scroll handling for popups
+│   │   └── useStoredState.js  # State saved in localStorage and synced between tabs
 │   ├── pages/
 │   │   ├── Home.jsx           # Landing page with hero, craver, bestsellers, how-it-works
 │   │   ├── Explore.jsx        # Search, filters, sort, and catalog grid
@@ -136,10 +146,14 @@ DrinkIt/
 │   │   ├── Orders.jsx         # Past demo order history with 1-click reorder
 │   │   └── Favorites.jsx      # Saved drinks view
 │   ├── utils/
-│   │   └── recommendations.js # Rule-based mood-to-beverage engine
+│   │   ├── cartItems.js       # Prices, cart lines and quantity limit
+│   │   ├── checkoutForm.js    # Checkout form validation
+│   │   ├── recommendations.js # Rule-based mood-to-beverage engine
+│   │   └── storedData.js      # Safe loading of saved data
 │   ├── App.jsx                # Application shell with HashRouter and global modals
 │   ├── index.css              # Custom Vanilla CSS design tokens & responsive styles
 │   └── main.jsx               # React entrypoint
+├── tests/                     # Automated tests (prices, coupons, cart to checkout)
 ├── index.html                 # SEO title, meta descriptions, and Google Fonts
 ├── package.json               # Dependencies and build scripts
 └── README.md                  # Startup documentation and evaluation guide
@@ -150,7 +164,7 @@ DrinkIt/
 ## 💻 How to Run Locally
 
 ### Prerequisites
-- Node.js (version 18+ recommended)
+- Node.js 24 (24.15 or newer)
 - npm or yarn
 
 ### Steps
@@ -176,6 +190,12 @@ DrinkIt/
 5. **Test the production build:**
    ```bash
    npm run build
+   ```
+
+6. **Run the checks** (GitHub also runs these on every pull request):
+   ```bash
+   npm run lint
+   npm test
    ```
 
 ---

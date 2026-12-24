@@ -18,6 +18,7 @@ import { PRODUCTS } from '../data/products';
 import { ROADMAP } from '../data/roadmap';
 import { useCart } from '../context/CartContext';
 import { usePopup } from '../hooks/usePopup';
+import ImageWithFallback from '../components/ImageWithFallback';
 import CategoryCard from '../components/CategoryCard';
 import ProductCard from '../components/ProductCard';
 import RecommendationSection from '../components/RecommendationSection';
@@ -103,11 +104,11 @@ export default function Home() {
               </div>
 
               {/* Current Location Quick Info */}
-              <div className="hero-location-preview" onClick={() => setIsLocationModalOpen(true)}>
+              <button type="button" className="hero-location-preview" onClick={() => setIsLocationModalOpen(true)}>
                 <MapPin size={16} color="#FF5722" />
                 <span>Delivering to <strong>{currentLocation.name}</strong></span>
                 <span className="change-loc-text">Change location</span>
-              </div>
+              </button>
 
             </div>
 
@@ -115,7 +116,7 @@ export default function Home() {
             <div className="hero-visual">
               <div className="hero-visual-card">
                 <div className="hero-image-container">
-                  <img 
+                  <ImageWithFallback 
                     src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80" 
                     alt="Artisan Cold Brew" 
                     className="hero-main-drink-img"

@@ -42,12 +42,13 @@ export default function CategoryCard({ category, onSelectRegulated }) {
   };
 
   return (
-    <div 
+    <button 
+      type="button"
       className={`category-card ${category.isRegulated ? 'regulated-card' : ''}`}
       onClick={handleClick}
       id={`cat-${category.id}`}
     >
-      <div className="cat-img-wrapper">
+      <span className="cat-img-wrapper">
         {!imgError ? (
           <img 
             src={category.image} 
@@ -57,32 +58,32 @@ export default function CategoryCard({ category, onSelectRegulated }) {
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="cat-img-fallback" style={{ backgroundColor: category.color }}>
+          <span className="cat-img-fallback" style={{ backgroundColor: category.color }}>
             <IconComponent size={28} color="white" />
-          </div>
+          </span>
         )}
-        <div className="cat-overlay-gradient"></div>
+        <span className="cat-overlay-gradient"></span>
         
         {/* Floating Category Icon */}
-        <div className="cat-icon-badge" style={{ backgroundColor: category.color }}>
+        <span className="cat-icon-badge" style={{ backgroundColor: category.color }}>
           <IconComponent size={16} color="white" />
-        </div>
+        </span>
 
         {category.isRegulated && (
           <span className="regulated-pill-badge">
             <ShieldAlert size={11} /> Regulated
           </span>
         )}
-      </div>
+      </span>
 
-      <div className="cat-info">
-        <div className="cat-title-row">
-          <h4 className="cat-name">{category.name}</h4>
+      <span className="cat-info">
+        <span className="cat-title-row">
+          <span className="cat-name">{category.name}</span>
           <ChevronRight size={14} className="cat-arrow" />
-        </div>
-        <p className="cat-tagline">{category.tagline}</p>
+        </span>
+        <span className="cat-tagline">{category.tagline}</span>
         <span className="cat-count-text">{category.itemCount}</span>
-      </div>
-    </div>
+      </span>
+    </button>
   );
 }

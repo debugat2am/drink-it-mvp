@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   Coffee, 
@@ -28,6 +28,14 @@ export default function Navbar() {
   } = useCart();
   
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+
+  const openLocationFromMenu = () => {
+    // The menu closes, so closing the popup should return keyboard focus here
+    menuButtonRef.current.focus();
+    setMobileMenuOpen(false);
+    setIsLocationModalOpen(true);
+  };
 
   const isActive = (path) => {
     if (path === '/' && location.pathname === '/') return true;
@@ -154,6 +162,7 @@ export default function Navbar() {
 
               {/* Mobile Menu Hamburger */}
               <button 
+                ref={menuButtonRef}
                 className="mobile-hamburger-btn nav-mobile-only"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle navigation menu"
@@ -169,13 +178,13 @@ export default function Navbar() {
         {mobileMenuOpen && (
           <div className="mobile-drawer-menu nav-mobile-only">
             <div className="mobile-drawer-header">
-              <div className="mobile-location-row" onClick={() => { setIsLocationModalOpen(true); setMobileMenuOpen(false); }}>
+              <button type="button" className="mobile-location-row" onClick={openLocationFromMenu}>
                 <MapPin size={16} color="#FF5722" />
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{currentLocation.name}</div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Deliver in {currentLocation.estimate}</div>
-                </div>
-              </div>
+                <span>
+                  <span style={{ display: 'block', fontWeight: 600, fontSize: '0.9rem' }}>{currentLocation.name}</span>
+                  <span style={{ display: 'block', fontSize: '0.75rem', color: '#64748B' }}>Deliver in {currentLocation.estimate}</span>
+                </span>
+              </button>
             </div>
 
             <nav className="mobile-nav-list">

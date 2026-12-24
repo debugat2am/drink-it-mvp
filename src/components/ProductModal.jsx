@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { usePopup } from '../hooks/usePopup';
-import { SIZE_OPTIONS, getUnitPrice, isHot } from '../utils/cartItems';
+import { MAX_PER_DRINK, SIZE_OPTIONS, getDrinkQuantity, getUnitPrice, isHot } from '../utils/cartItems';
 
 // Mounted only while open, so every popup starts with default options
 export default function ProductModal() {
@@ -26,6 +26,7 @@ function ProductModalContent() {
   const { 
     activeProduct, 
     setActiveProduct, 
+    cart, 
     addToCart, 
     isFavorite, 
     toggleFavorite 
@@ -42,6 +43,7 @@ function ProductModalContent() {
   const favorited = isFavorite(activeProduct.id);
 
   const unitPrice = getUnitPrice(activeProduct, size);
+  const room = MAX_PER_DRINK - getDrinkQuantity(cart, activeProduct.id);
   const itemTotal = unitPrice * quantity;
 
   const handleAddToCart = () => {
@@ -241,6 +243,7 @@ function ProductModalContent() {
                 <button 
                   className="modal-qty-btn"
                   onClick={() => setQuantity(quantity + 1)}
+                  disabled={quantity >= room}
                   aria-label="Increase quantity"
                 >
                   <Plus size={16} />
@@ -259,10 +262,11 @@ function ProductModalContent() {
               <button 
                 className="btn btn-primary modal-add-btn"
                 onClick={handleAddToCart}
+                disabled={room <= 0}
                 id="modal-add-to-cart-btn"
               >
                 <ShoppingBag size={18} />
-                <span>Add to Cart • ₹{itemTotal}</span>
+                <span>{room > 0 ? `Add to Cart • ₹${itemTotal}` : `Limit of ${MAX_PER_DRINK} in cart`}</span>
               </button>
 
             </div>

@@ -12,6 +12,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import ImageWithFallback from '../components/ImageWithFallback';
 import { FREE_DELIVERY_THRESHOLD, formatOptions, getLineTotal } from '../utils/cartItems';
 import { PRODUCTS } from '../data/products';
 
@@ -20,6 +21,7 @@ export default function Cart() {
   const {
     cart,
     updateQuantity,
+    canAddMore,
     removeFromCart,
     clearCart,
     subtotal,
@@ -134,7 +136,7 @@ export default function Cart() {
               <div className="cart-table">
                 {cart.map((item) => (
                   <div key={item.id} className="cart-row">
-                    <img 
+                    <ImageWithFallback 
                       src={item.product.image} 
                       alt={item.product.name} 
                       className="cart-row-img"
@@ -166,6 +168,7 @@ export default function Cart() {
                         <button 
                           className="qty-btn"
                           onClick={() => updateQuantity(item.id, 1)}
+                          disabled={!canAddMore(item.product)}
                           aria-label="Increase quantity"
                         >
                           <Plus size={13} />
@@ -198,7 +201,7 @@ export default function Cart() {
                 <div className="addons-grid">
                   {suggestedAddons.map((drink) => (
                     <div key={drink.id} className="addon-card">
-                      <img src={drink.image} alt={drink.name} className="addon-img" />
+                      <ImageWithFallback src={drink.image} alt={drink.name} className="addon-img" />
                       <div className="addon-info">
                         <div className="addon-name">{drink.name}</div>
                         <div className="addon-price">₹{drink.price}</div>

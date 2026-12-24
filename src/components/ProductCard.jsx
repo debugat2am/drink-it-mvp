@@ -7,6 +7,7 @@ export default function ProductCard({ product }) {
     cart, 
     addToCart, 
     updateQuantity, 
+    canAddMore, 
     isFavorite, 
     toggleFavorite, 
     setActiveProduct 
@@ -133,6 +134,7 @@ export default function ProductCard({ product }) {
                 <button 
                   className="qty-btn"
                   onClick={() => updateQuantity(cartItem.id, 1)}
+                  disabled={!canAddMore(product)}
                   aria-label="Increase quantity"
                 >
                   <Plus size={13} />

@@ -83,25 +83,27 @@ export default function LocationModal() {
           {filtered.map((loc) => {
             const isSelected = loc.id === currentLocation.id;
             return (
-              <div 
+              <button 
                 key={loc.id} 
+                type="button"
+                aria-pressed={isSelected}
                 className={`location-card-item ${isSelected ? 'selected' : ''}`}
                 onClick={() => handleSelectLocation(loc)}
               >
-                <div className="location-item-icon">
+                <span className="location-item-icon">
                   {getLocationIcon(loc.type)}
-                </div>
+                </span>
 
-                <div className="location-item-info">
-                  <div className="location-item-name-row">
+                <span className="location-item-info">
+                  <span className="location-item-name-row">
                     <span className="location-item-title">{loc.name}</span>
                     {isSelected && (
                       <span className="location-active-tag">
                         <Check size={12} /> Active
                       </span>
                     )}
-                  </div>
-                  <div className="location-meta-row">
+                  </span>
+                  <span className="location-meta-row">
                     <span className="loc-type-tag">{loc.type}</span>
                     <span>•</span>
                     <span className="loc-eta">
@@ -110,12 +112,12 @@ export default function LocationModal() {
                     </span>
                     <span>•</span>
                     <span className="loc-dist">{loc.distance}</span>
-                  </div>
-                  <div className="loc-partner-preview">
+                  </span>
+                  <span className="loc-partner-preview">
                     Partners nearby: {loc.popularNearby}
-                  </div>
-                </div>
-              </div>
+                  </span>
+                </span>
+              </button>
             );
           })}
         </div>
