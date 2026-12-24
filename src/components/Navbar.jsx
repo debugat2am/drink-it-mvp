@@ -217,7 +217,7 @@ export default function Navbar() {
               </Link>
               <Link to="/cart" onClick={() => setMobileMenuOpen(false)} className="mobile-nav-item">
                 <span>View Full Cart & Checkout</span>
-                <span className="mobile-pill" style={{ background: '#FF5722', color: 'white' }}>₹{subtotal}</span>
+                <span className="mobile-pill" style={{ background: 'var(--primary-text)', color: 'white' }}>₹{subtotal}</span>
               </Link>
             </nav>
           </div>
