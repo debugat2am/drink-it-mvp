@@ -154,7 +154,7 @@ DrinkIt/
 │   ├── index.css              # Custom Vanilla CSS design tokens & responsive styles
 │   └── main.jsx               # React entrypoint
 ├── tests/                     # Automated tests (prices, coupons, cart to checkout)
-├── index.html                 # SEO title, meta descriptions, and Google Fonts
+├── index.html                 # SEO title, meta descriptions, and font preloads
 ├── package.json               # Dependencies and build scripts
 └── README.md                  # Startup documentation and evaluation guide
 ```
