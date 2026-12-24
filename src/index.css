@@ -447,6 +447,10 @@ button:disabled {
   letter-spacing: -0.03em;
 }
 
+.footer-wrapper .brand-title {
+  color: white;
+}
+
 .brand-title-accent {
   color: var(--primary);
 }
@@ -1845,6 +1849,7 @@ button:disabled {
 
 .evaluator-badge-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-bottom: 14px;
@@ -2789,6 +2794,7 @@ button:disabled {
 
 .coupon-input {
   flex: 1;
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 6px 10px;
@@ -4306,6 +4312,11 @@ button:disabled {
 
   .recommendation-bottom-cta .btn {
     white-space: normal;
+  }
+
+  .explainer-left {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   /* Location type on one line, delivery time and distance on the next */
