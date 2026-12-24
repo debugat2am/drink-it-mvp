@@ -1,5 +1,6 @@
 :root {
   --primary: #FF5722;
+  --primary-text: #C2410C; /* Orange dark enough for small text */
   --primary-light: #FF8A65;
   --primary-glow: rgba(255, 87, 34, 0.2);
   --primary-gradient: linear-gradient(135deg, #FF5722 0%, #FF9800 100%);
@@ -341,7 +342,7 @@ button:disabled {
 
 .badge-bestseller {
   background: #FFF1F2;
-  color: #E11D48;
+  color: #BE123C;
   border: 1px solid #FFE4E6;
 }
 
@@ -353,13 +354,13 @@ button:disabled {
 
 .badge-popular {
   background: #FFFBEB;
-  color: #D97706;
+  color: #B45309;
   border: 1px solid #FEF3C7;
 }
 
 .badge-new {
   background: #ECFDF5;
-  color: #059669;
+  color: #047857;
   border: 1px solid #D1FAE5;
 }
 
@@ -451,6 +452,10 @@ button:disabled {
   color: white;
 }
 
+.footer-wrapper .brand-tagline {
+  color: #94A3B8;
+}
+
 .brand-title-accent {
   color: var(--primary);
 }
@@ -518,7 +523,7 @@ button:disabled {
 
 .location-estimate {
   font-size: 0.72rem;
-  color: #059669;
+  color: #047857;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -552,7 +557,7 @@ button:disabled {
 }
 
 .nav-link.active {
-  color: var(--primary);
+  color: var(--primary-text);
   background: rgba(255, 87, 34, 0.08);
 }
 
@@ -714,7 +719,7 @@ button:disabled {
 
 .mobile-nav-item.active {
   background: rgba(255, 87, 34, 0.08);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .mobile-pill {
@@ -753,7 +758,7 @@ button:disabled {
 }
 
 .bottom-bar-item.active {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .bottom-bar-cart {
@@ -761,8 +766,14 @@ button:disabled {
   min-width: 20%;
   flex-shrink: 0;
   white-space: nowrap;
-  color: var(--primary);
+  color: var(--primary-text);
   font-weight: 700;
+}
+
+.nav-link.active svg,
+.bottom-bar-item.active svg,
+.bottom-bar-cart svg {
+  color: var(--primary);
 }
 
 .cart-bubble-bottom {
@@ -813,7 +824,7 @@ button:disabled {
   border-radius: var(--radius-full);
   font-size: 0.82rem;
   font-weight: 700;
-  color: #E11D48;
+  color: #BE123C;
   margin-bottom: 16px;
 }
 
@@ -836,7 +847,7 @@ button:disabled {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--primary);
+  color: var(--primary-text);
   margin-bottom: 8px;
 }
 
@@ -920,7 +931,7 @@ button:disabled {
 }
 
 .change-loc-text {
-  color: var(--primary);
+  color: var(--primary-text);
   font-weight: 600;
   margin-left: 4px;
 }
@@ -1094,7 +1105,7 @@ button:disabled {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--primary);
+  color: var(--primary-text);
   margin-bottom: 6px;
 }
 
@@ -1261,7 +1272,7 @@ button:disabled {
 .cat-count-text {
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 /* ========================================================
@@ -1562,7 +1573,7 @@ button:disabled {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .card-rating-badge {
@@ -2021,7 +2032,16 @@ button:disabled {
   gap: 4px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--primary);
+  color: var(--primary-text);
+}
+
+/* Sits beside Reset instead of on top of it */
+.filters-sidebar-header .modal-close-btn {
+  position: static;
+}
+
+.mobile-visible .reset-filter-btn {
+  padding: 8px 10px;
 }
 
 .filter-group {
@@ -2054,7 +2074,7 @@ button:disabled {
 
 .filter-value-badge {
   background: #FFF1F2;
-  color: #E11D48;
+  color: #BE123C;
   font-weight: 800;
   font-size: 0.8rem;
   padding: 2px 8px;
@@ -2344,7 +2364,7 @@ button:disabled {
 .modal-store-name {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .modal-title {
@@ -2558,7 +2578,7 @@ button:disabled {
   gap: 3px;
   font-size: 0.72rem;
   font-weight: 800;
-  color: #059669;
+  color: #047857;
 }
 
 .location-meta-row {
@@ -2654,7 +2674,7 @@ button:disabled {
 }
 
 .delivery-bar-text.success {
-  color: #059669;
+  color: #047857;
 }
 
 .progress-bar-track {
@@ -2727,7 +2747,7 @@ button:disabled {
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .cart-item-name {
@@ -2825,7 +2845,7 @@ button:disabled {
 .applied-coupon-code {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #059669;
+  color: #047857;
 }
 
 .applied-savings {
@@ -2862,12 +2882,12 @@ button:disabled {
 }
 
 .free-tag {
-  color: #059669;
+  color: #047857;
   font-weight: 800;
 }
 
 .discount-row {
-  color: #059669;
+  color: #047857;
   font-weight: 600;
 }
 
@@ -2882,7 +2902,7 @@ button:disabled {
 
 .total-amount {
   font-size: 1.15rem;
-  color: var(--primary);
+  color: var(--primary-text);
   font-family: var(--font-heading);
 }
 
@@ -2945,7 +2965,7 @@ button:disabled {
 }
 
 .breadcrumb-back-link:hover {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .cart-page-grid, .checkout-grid {
@@ -3006,7 +3026,7 @@ button:disabled {
 .cart-row-store {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
   text-transform: uppercase;
 }
 
@@ -3022,7 +3042,7 @@ button:disabled {
 
 .cart-row-price-mobile {
   font-weight: 800;
-  color: var(--primary);
+  color: var(--primary-text);
   margin-top: 4px;
 }
 
@@ -3100,7 +3120,7 @@ button:disabled {
 
 .addon-price {
   font-size: 0.75rem;
-  color: var(--primary);
+  color: var(--primary-text);
   font-weight: 800;
 }
 
@@ -3149,7 +3169,7 @@ button:disabled {
 }
 
 .discount-text {
-  color: #059669;
+  color: #047857;
   font-weight: 600;
 }
 
@@ -3415,7 +3435,7 @@ button:disabled {
 
 .checkout-item-qty {
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .checkout-item-name-col {
@@ -3768,7 +3788,7 @@ button:disabled {
 
 .current-pulse-badge {
   background: #FFF1F2;
-  color: #E11D48;
+  color: #BE123C;
   font-size: 0.7rem;
   font-weight: 800;
   padding: 2px 7px;
@@ -3777,7 +3797,7 @@ button:disabled {
 
 .step-check-text {
   font-size: 0.72rem;
-  color: #059669;
+  color: #047857;
   font-weight: 700;
 }
 
@@ -3851,7 +3871,7 @@ button:disabled {
 
 .courier-rating {
   font-size: 0.75rem;
-  color: #D97706;
+  color: #B45309;
   font-weight: 600;
 }
 
@@ -3890,7 +3910,7 @@ button:disabled {
 
 .receipt-item-qty {
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .receipt-item-name {
@@ -4003,7 +4023,7 @@ button:disabled {
 .order-total-pill {
   font-weight: 800;
   font-size: 0.95rem;
-  color: var(--primary);
+  color: var(--primary-text);
   background: #FFF7ED;
   padding: 4px 10px;
   border-radius: var(--radius-full);
@@ -4252,7 +4272,7 @@ button:disabled {
   flex-direction: column;
   gap: 10px;
   font-size: 0.78rem;
-  color: #64748B;
+  color: #94A3B8;
 }
 
 @media (min-width: 768px) {

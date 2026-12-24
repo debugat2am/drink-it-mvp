@@ -107,7 +107,7 @@ export default function Checkout() {
               <CheckCircle2 size={54} color="#10B981" />
             </div>
 
-            <span className="prototype-badge" style={{ background: '#ECFDF5', color: '#059669', borderColor: '#A7F3D0', marginBottom: '12px' }}>
+            <span className="prototype-badge" style={{ background: '#ECFDF5', color: '#047857', borderColor: '#A7F3D0', marginBottom: '12px' }}>
               ✓ Prototype Demo Order Confirmed
             </span>
 
@@ -126,8 +126,8 @@ export default function Checkout() {
             <div className="success-summary-box">
               <div className="summary-detail-row">
                 <span className="detail-lbl">Estimated Arrival:</span>
-                <span className="detail-val" style={{ color: '#FF5722', fontWeight: 700 }}>
-                  <Clock size={14} style={{ display: 'inline', marginRight: '4px' }} />
+                <span className="detail-val" style={{ color: 'var(--primary-text)', fontWeight: 700 }}>
+                  <Clock size={14} color="#FF5722" style={{ display: 'inline', marginRight: '4px' }} />
                   ~{currentLocation.estimate} (~12–18 mins)
                 </span>
               </div>
@@ -444,7 +444,7 @@ export default function Checkout() {
                 </div>
                 <div className="summary-row">
                   <span>Delivery Partner Fee</span>
-                  <span>{deliveryFee === 0 ? <strong style={{ color: '#10B981' }}>FREE</strong> : `₹${deliveryFee}`}</span>
+                  <span>{deliveryFee === 0 ? <strong style={{ color: '#047857' }}>FREE</strong> : `₹${deliveryFee}`}</span>
                 </div>
                 <div className="summary-row">
                   <span>Insulated Pod Packaging</span>

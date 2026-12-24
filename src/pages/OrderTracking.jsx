@@ -326,7 +326,7 @@ export default function OrderTracking() {
                   <span>₹{activeOrder.platformFee}</span>
                 </div>
                 {activeOrder.discount > 0 && (
-                  <div className="receipt-row" style={{ color: '#059669', fontWeight: 600 }}>
+                  <div className="receipt-row" style={{ color: '#047857', fontWeight: 600 }}>
                     <span>Discount</span>
                     <span>-₹{activeOrder.discount}</span>
                   </div>

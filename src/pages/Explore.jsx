@@ -222,6 +222,7 @@ function ExploreCatalog() {
                 onChange={(e) => setSelectedMood(e.target.value)}
                 className="filter-select"
                 id="filter-mood-select"
+                aria-label="Craving or occasion"
               >
                 <option value="all">Any Occasion / Mood</option>
                 {OCCASIONS.map((occ) => (
@@ -259,6 +260,7 @@ function ExploreCatalog() {
                 onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
                 className="filter-range-input"
                 id="filter-price-range"
+                aria-label="Maximum price"
               />
               <div className="range-bounds-row">
                 <span>₹60</span>
