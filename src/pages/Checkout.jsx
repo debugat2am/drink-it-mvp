@@ -72,7 +72,10 @@ export default function Checkout() {
     setErrors(nextErrors);
     const firstInvalidField = Object.keys(nextErrors)[0];
     if (firstInvalidField) {
-      document.getElementById(firstInvalidField).focus();
+      const field = document.getElementById(firstInvalidField);
+      // Safari doesn't always scroll to a field when it gets focus
+      field.focus({ preventScroll: true });
+      field.scrollIntoView();
       return;
     }
     hasSubmittedRef.current = true;
