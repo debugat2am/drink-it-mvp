@@ -23,13 +23,15 @@ const getSearchText = (product) => normalizeText(
   [product.name, product.store, CATEGORY_NAMES[product.category], product.description, ...product.tags].join(' ')
 );
 
-// Links to Explore set the filters, so start fresh on every navigation
+// Links to Explore set the filters, so start fresh on every navigation. Reset is
+// the exception: it only cleans up the URL, so it passes on the current key.
 export default function Explore() {
   const location = useLocation();
-  return <ExploreCatalog key={location.key} />;
+  const catalogKey = location.state?.catalogKey ?? location.key;
+  return <ExploreCatalog key={catalogKey} catalogKey={catalogKey} />;
 }
 
-function ExploreCatalog() {
+function ExploreCatalog({ catalogKey }) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Read initial query params
@@ -117,7 +119,7 @@ function ExploreCatalog() {
     setMaxDeliveryTime('all');
     setMaxPrice(250);
     setSortBy('recommended');
-    const clearUrl = () => setSearchParams({}, { replace: true });
+    const clearUrl = () => setSearchParams({}, { replace: true, state: { catalogKey } });
     if (isMobileFilterOpen) {
       // Closing the panel steps back in history. Clear the URL after that, or
       // the panel's entry becomes a second copy of this page.
