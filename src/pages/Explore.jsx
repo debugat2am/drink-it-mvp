@@ -27,7 +27,8 @@ const getSearchText = (product) => normalizeText(
 // the exception: it only cleans up the URL, so it passes on the current key.
 export default function Explore() {
   const location = useLocation();
-  const catalogKey = location.state?.catalogKey ?? location.key;
+  // Pages reached by editing the address all share one key, so add the search
+  const catalogKey = location.state?.catalogKey ?? location.key + location.search;
   return <ExploreCatalog key={catalogKey} catalogKey={catalogKey} />;
 }
 
@@ -364,6 +365,7 @@ function ExploreCatalog({ catalogKey }) {
                   <label htmlFor="catalog-sort" className="sort-label hide-on-mobile">Sort by:</label>
                   <select 
                     id="catalog-sort"
+                    aria-label="Sort drinks"
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
                     className="sort-select"

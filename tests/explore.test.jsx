@@ -49,3 +49,15 @@ it('keeps the filters panel open when it is reopened right after a reset', async
   expect(document.querySelector('.filters-sidebar').className).toContain('mobile-visible');
   expect(screen.getByLabelText('Craving or occasion').value).toBe('all');
 });
+
+it('updates Explore when the address is edited by hand', async () => {
+  window.location.hash = '/explore?category=tea';
+  render(<App />);
+  const activeCategory = () => document.querySelector('.cat-chip-btn.active').textContent;
+  expect(activeCategory()).toContain('Tea');
+
+  // jsdom doesn't send the popstate that browsers do after an address edit
+  window.location.hash = '/explore?category=juices';
+  window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+  await waitFor(() => expect(activeCategory()).toContain('Juices'));
+});

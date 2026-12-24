@@ -648,7 +648,7 @@ button:disabled {
   position: absolute;
   top: -8px;
   right: -10px;
-  background: var(--primary);
+  background: var(--primary-text);
   color: white;
   font-size: 0.68rem;
   font-weight: 800;
@@ -819,7 +819,7 @@ button:disabled {
   position: absolute;
   top: -6px;
   right: -8px;
-  background: var(--primary);
+  background: var(--primary-text);
   color: white;
   font-size: 0.65rem;
   font-weight: 800;
@@ -1031,7 +1031,7 @@ button:disabled {
 }
 
 .hero-speed-badge {
-  background: #FF5722;
+  background: var(--primary-text);
   color: white;
   padding: 4px 10px;
   border-radius: var(--radius-full);
@@ -2895,7 +2895,7 @@ button:disabled {
 
 .remove-coupon-btn {
   font-size: 0.75rem;
-  color: #EF4444;
+  color: #B91C1C;
   font-weight: 600;
 }
 
@@ -3039,7 +3039,7 @@ button:disabled {
 
 .clear-cart-text-btn {
   font-size: 0.8rem;
-  color: #EF4444;
+  color: #B91C1C;
   font-weight: 600;
 }
 
