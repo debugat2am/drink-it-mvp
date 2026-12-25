@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import { 
   Search, 
   SlidersHorizontal, 
@@ -24,15 +24,22 @@ const getSearchText = (product) => normalizeText(
 );
 
 // Links to Explore set the filters, so start fresh on every navigation. Reset is
-// the exception: it only cleans up the URL, so it passes on the current key.
+// the exception: it only cleans up the URL, so it keeps the current catalog.
 export default function Explore() {
   const location = useLocation();
+  // Going Back to a page that was reset is a POP, and should start fresh
+  const isReset = useNavigationType() === 'REPLACE' && location.state?.isReset;
   // Pages reached by editing the address all share one key, so add the search
-  const catalogKey = location.state?.catalogKey ?? location.key + location.search;
-  return <ExploreCatalog key={catalogKey} catalogKey={catalogKey} />;
+  const address = location.key + location.search;
+  const [catalog, setCatalog] = useState({ address, id: 0 });
+
+  if (address !== catalog.address) {
+    setCatalog({ address, id: isReset ? catalog.id : catalog.id + 1 });
+  }
+  return <ExploreCatalog key={catalog.id} />;
 }
 
-function ExploreCatalog({ catalogKey }) {
+function ExploreCatalog() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Read initial query params
@@ -120,7 +127,7 @@ function ExploreCatalog({ catalogKey }) {
     setMaxDeliveryTime('all');
     setMaxPrice(250);
     setSortBy('recommended');
-    const clearUrl = () => setSearchParams({}, { replace: true, state: { catalogKey } });
+    const clearUrl = () => setSearchParams({}, { replace: true, state: { isReset: true } });
     if (isMobileFilterOpen) {
       // Closing the panel steps back in history. Clear the URL after that, or
       // the panel's entry becomes a second copy of this page.
