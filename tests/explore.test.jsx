@@ -61,3 +61,28 @@ it('updates Explore when the address is edited by hand', async () => {
   window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
   await waitFor(() => expect(activeCategory()).toContain('Juices'));
 });
+
+it('follows an address typed again after a reset', async () => {
+  const editAddress = (address) => {
+    window.history.pushState(null, '', `#${address}`);
+    window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+  };
+  const activeCategory = () => document.querySelector('.cat-chip-btn.active').textContent;
+  window.history.replaceState(null, '', '#/explore?category=tea');
+  render(<App />);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('button', { name: 'Open filter settings' }));
+  await waitFor(() => expect(window.history.state?.isPopup).toBe(true));
+  await user.click(screen.getByRole('button', { name: 'Reset' }));
+  await waitFor(() => expect(window.location.hash).toBe('#/explore'));
+  await waitFor(() => expect(activeCategory()).toContain('All Drinks'));
+  // Let the page settle, as it would before anyone could type an address
+  await new Promise((resolve) => setTimeout(resolve, 100));
+
+  editAddress('/explore?category=tea');
+  await waitFor(() => expect(activeCategory()).toContain('Tea'));
+
+  // Going back to the reset page shows every drink again
+  window.history.back();
+  await waitFor(() => expect(activeCategory()).toContain('All Drinks'));
+});
