@@ -67,7 +67,7 @@ export default function Navbar() {
           <span style={{ fontSize: '0.75rem', opacity: 0.85, display: 'none' }} className="hide-on-mobile">
             Simulated Local Quick-Delivery
           </span>
-          <span className="prototype-badge" style={{ background: 'rgba(245, 158, 11, 0.25)', color: '#FCD34D', borderColor: '#F59E0B' }}>
+          <span className="prototype-badge" style={{ background: 'rgba(245, 158, 11, 0.25)', color: '#FDE68A', borderColor: '#F59E0B' }}>
             Assignment 3
           </span>
         </div>

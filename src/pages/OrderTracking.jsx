@@ -175,7 +175,7 @@ export default function OrderTracking() {
                 <div style={{ fontWeight: 700, fontSize: '1rem' }}>
                   {isDelivered ? 'Drinks Delivered Successfully!' : 'Estimated Arrival: ~10–15 mins'}
                 </div>
-                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
+                <div style={{ fontSize: '0.8rem', color: '#475569' }}>
                   {STAGES[currentStage].etaText}
                 </div>
               </div>
@@ -230,7 +230,7 @@ export default function OrderTracking() {
                 : <ThermometerSun size={20} color="#D97706" />}
               <div>
                 <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>Thermal Insulation Monitored</div>
-                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
+                <div style={{ fontSize: '0.8rem', color: '#475569' }}>
                   {hasCold && 'Cold drinks are monitored inside an insulated pouch below 5°C with no ice melting. '}
                   {hasHot && 'Hot drinks travel in a sealed thermal flask to stay hot.'}
                 </div>

@@ -6,49 +6,49 @@ export const OCCASIONS = [
     label: 'Need Energy',
     subtitle: 'High caffeine & electrolyte kicks for sluggish hours',
     rationale: 'Prioritizing taurine, cold brews, and high-octane vitality drinks.',
-    badgeColor: '#F59E0B'
+    badgeColor: '#B45309'
   },
   {
     id: 'Studying',
     label: 'Deep Focus & Study',
     subtitle: 'Clean sustained alertness without the jitters',
     rationale: 'Curated dark roasts, cold brews, matcha, and ginger tea for exam crunches.',
-    badgeColor: '#6366F1'
+    badgeColor: '#4F46E5'
   },
   {
     id: 'Refreshing',
     label: 'Instant Refreshment',
     subtitle: 'Crisp citrus, sparkling fizzes & ice hydration',
     rationale: 'High hydration index: fresh mint lemonades, cold-pressed orange, and iced teas.',
-    badgeColor: '#10B981'
+    badgeColor: '#047857'
   },
   {
     id: 'Sweet craving',
     label: 'Sweet Tooth Craving',
     subtitle: 'Decadent dessert shakes & velvety frappés',
     rationale: 'Rich Belgian mudshakes, thick mango cream, and sweet cold foams.',
-    badgeColor: '#EC4899'
+    badgeColor: '#BE185D'
   },
   {
     id: 'Chilling',
     label: 'Casual Chilling',
     subtitle: 'Smooth sippers for music, gaming & movie nights',
     rationale: 'Slow-sipping artisan cold brews, cutting chai flasks, and botanical coolers.',
-    badgeColor: '#8B5CF6'
+    badgeColor: '#7C3AED'
   },
   {
     id: 'Party',
     label: 'House Party & Vibing',
     subtitle: 'Aesthetic mocktails, craft fizzes & shareable cans',
     rationale: 'Vibrant botanical fizzes, craft ginger beers, and energy mixers.',
-    badgeColor: '#F43F5E'
+    badgeColor: '#E11D48'
   },
   {
     id: 'Healthy choice',
     label: 'Guilt-Free & Healthy',
     subtitle: 'Cold-pressed raw juices, kombucha & zero-sugar hydration',
     rationale: '100% natural cold-pressed juices, pure tender coconut, and live-culture kombucha.',
-    badgeColor: '#14B8A6'
+    badgeColor: '#0F766E'
   }
 ];
 
