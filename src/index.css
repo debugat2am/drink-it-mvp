@@ -156,7 +156,13 @@ button:disabled {
   align-items: center;
   justify-content: center;
   background: #FFE4E6;
+  color: #9F1239;
   font-size: 1.4rem;
+}
+
+.img-fallback svg {
+  width: 1em;
+  height: 1em;
 }
 
 /* Prototype Banner */
@@ -343,7 +349,7 @@ button:disabled {
   font-size: 0.9rem;
   font-weight: 500;
   animation: slideUp 0.3s ease forwards;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .toast.toast-info {
@@ -1346,7 +1352,7 @@ button:disabled {
 .occasion-tab-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   padding: 10px 18px;
   border-radius: var(--radius-full);
   background: white;
@@ -1368,10 +1374,6 @@ button:disabled {
   color: white;
   border-color: #0F172A;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
-}
-
-.occasion-emoji {
-  font-size: 1.15rem;
 }
 
 .occasion-explainer-card {

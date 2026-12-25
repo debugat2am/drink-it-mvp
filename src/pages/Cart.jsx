@@ -9,7 +9,8 @@ import {
   Sparkles, 
   MapPin, 
   ArrowLeft,
-  ShieldCheck
+  ShieldCheck,
+  CupSoda
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import ImageWithFallback from '../components/ImageWithFallback';
@@ -58,7 +59,9 @@ export default function Cart() {
       <div className="cart-page-empty">
         <div className="container">
           <div className="empty-cart-card">
-            <div className="empty-cart-emoji">🥤</div>
+            <div className="empty-cart-icon">
+              <CupSoda size={48} color="#FF5722" aria-hidden="true" />
+            </div>
             <h2>Your Cart is Empty</h2>
             <p>
               Looks like you haven't added any beverages to your bag yet. 
@@ -103,7 +106,7 @@ export default function Cart() {
             </div>
           ) : (
             <div className="delivery-bar-text success">
-              🎉 Congratulations! You unlocked <strong>FREE Delivery</strong> on this order.
+              Congratulations! You unlocked <strong>FREE Delivery</strong> on this order.
             </div>
           )}
           <div className="progress-bar-track">

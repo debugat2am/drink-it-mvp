@@ -123,14 +123,14 @@ export default function Home() {
                     className="hero-main-drink-img"
                   />
                   <div className="hero-badge-overlay">
-                    <span className="hero-temp-badge">❄️ Chilled to 4°C</span>
-                    <span className="hero-speed-badge">⚡ 12 min dispatch</span>
+                    <span className="hero-temp-badge">Chilled to 4°C</span>
+                    <span className="hero-speed-badge">12 min dispatch</span>
                   </div>
                 </div>
 
                 <div className="hero-card-floating-pill floating-pill-1">
                   <div className="pill-icon-box" style={{ background: '#FFF1F2' }}>
-                    ☕
+                    <Coffee size={18} color="#E11D48" aria-hidden="true" />
                   </div>
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>Cafe Brew Co.</div>
@@ -140,7 +140,7 @@ export default function Home() {
 
                 <div className="hero-card-floating-pill floating-pill-2">
                   <div className="pill-icon-box" style={{ background: '#FEF3C7' }}>
-                    ⚡
+                    <Zap size={18} color="#D97706" aria-hidden="true" />
                   </div>
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>Exam Cram Rescue</div>

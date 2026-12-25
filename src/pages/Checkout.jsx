@@ -12,7 +12,8 @@ import {
   ShieldCheck, 
   Clock, 
   ArrowRight,
-  Info
+  Info,
+  CupSoda
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { formatOptions, getLineTotal } from '../utils/cartItems';
@@ -51,7 +52,9 @@ export default function Checkout() {
     return (
       <div className="container" style={{ padding: '80px 16px', textAlign: 'center' }}>
         <div className="empty-cart-card" style={{ maxWidth: '480px', margin: '0 auto' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '12px' }}>🥤</div>
+          <div style={{ marginBottom: '12px' }}>
+            <CupSoda size={48} color="#FF5722" aria-hidden="true" />
+          </div>
           <h2>No Items to Checkout</h2>
           <p style={{ color: '#64748B', marginBottom: '20px' }}>
             Your bag is empty. Please select your favorite beverage first!
@@ -338,7 +341,7 @@ export default function Checkout() {
                   {paymentMethod === 'upi' && (
                     <div className="payment-sub-drawer">
                       <span className="demo-gateway-pill">
-                        ⚡ Instant 1-Click Simulated Authorization
+                        Instant 1-Click Simulated Authorization
                       </span>
                     </div>
                   )}
@@ -400,7 +403,7 @@ export default function Checkout() {
                   {paymentMethod === 'cod' && (
                     <div className="payment-sub-drawer">
                       <span className="demo-gateway-pill" style={{ background: '#FFFBEB', color: '#B45309' }}>
-                        💵 Keep exact cash ready at your hostel/office gate
+                        Keep exact cash ready at your hostel/office gate
                       </span>
                     </div>
                   )}

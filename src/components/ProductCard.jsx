@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Star, Clock, Heart, Plus, Minus } from 'lucide-react';
+import { Star, Clock, Heart, Plus, Minus, CupSoda } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 export default function ProductCard({ product }) {
@@ -49,7 +49,7 @@ export default function ProductCard({ product }) {
           />
         ) : (
           <div className="card-fallback-img">
-            <span>🥤</span>
+            <CupSoda size={24} aria-hidden="true" />
             <span>{product.name}</span>
           </div>
         )}
@@ -73,7 +73,7 @@ export default function ProductCard({ product }) {
             {product.deliveryTime}m
           </span>
           <span className="card-temp-badge">
-            {product.temperature === 'Hot' ? '🔥 Hot' : '❄️ Iced'}
+            {product.temperature === 'Hot' ? 'Hot' : 'Iced'}
           </span>
         </div>
 

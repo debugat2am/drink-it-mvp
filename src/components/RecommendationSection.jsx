@@ -43,7 +43,6 @@ export default function RecommendationSection() {
                   }}
                   id={`mood-btn-${occ.id.toLowerCase().replace(/\s+/g, '-')}`}
                 >
-                  <span className="occasion-emoji">{occ.emoji}</span>
                   <span className="occasion-tab-label">{occ.label}</span>
                 </button>
               );
@@ -55,7 +54,7 @@ export default function RecommendationSection() {
         <div className="occasion-explainer-card">
           <div className="explainer-left">
             <span className="explainer-badge" style={{ backgroundColor: activeOccasionMeta.badgeColor }}>
-              {activeOccasionMeta.emoji} {activeOccasionMeta.label}
+              {activeOccasionMeta.label}
             </span>
             <div className="explainer-text">
               <h4>{activeOccasionMeta.subtitle}</h4>

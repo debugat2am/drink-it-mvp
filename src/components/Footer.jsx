@@ -17,9 +17,9 @@ export default function Footer() {
             </p>
           </div>
           <div className="callout-badges">
-            <div className="callout-pill">☕ Partnered with Local Cafés</div>
-            <div className="callout-pill">❄️ 100% Thermal Insulated Delivery</div>
-            <div className="callout-pill">⚡ ~10–20 min Prototype Speed</div>
+            <div className="callout-pill">Partnered with Local Cafés</div>
+            <div className="callout-pill">100% Thermal Insulated Delivery</div>
+            <div className="callout-pill">~10–20 min Prototype Speed</div>
           </div>
         </div>
 
