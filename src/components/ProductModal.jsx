@@ -10,7 +10,8 @@ import {
   Droplet,
   Store,
   ShieldCheck,
-  ShoppingBag
+  ShoppingBag,
+  CupSoda
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { usePopup } from '../hooks/usePopup';
@@ -89,7 +90,7 @@ function ProductModalContent() {
                 />
               ) : (
                 <div className="modal-img-fallback">
-                  <span style={{ fontSize: '3rem' }}>🥤</span>
+                  <CupSoda size={48} color="#9F1239" aria-hidden="true" />
                   <span>{activeProduct.name}</span>
                 </div>
               )}
@@ -101,7 +102,7 @@ function ProductModalContent() {
                   ~{activeProduct.deliveryTime} mins to your spot
                 </span>
                 <span className="card-temp-badge">
-                  {activeProduct.temperature === 'Hot' ? '🔥 Steaming Hot' : '❄️ Chilled / Iced'}
+                  {activeProduct.temperature === 'Hot' ? 'Steaming Hot' : 'Chilled / Iced'}
                 </span>
               </div>
             </div>
@@ -161,7 +162,7 @@ function ProductModalContent() {
                 <div className="occasions-pills">
                   {activeProduct.occasions.map((occ) => (
                     <span key={occ} className="occasion-mini-pill">
-                      ✨ {occ}
+                      {occ}
                     </span>
                   ))}
                 </div>

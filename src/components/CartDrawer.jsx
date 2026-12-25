@@ -8,7 +8,8 @@ import {
   ShoppingBag, 
   ArrowRight, 
   Tag, 
-  Sparkles 
+  Sparkles,
+  CupSoda
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import ImageWithFallback from './ImageWithFallback';
@@ -97,7 +98,7 @@ export default function CartDrawer() {
               </div>
             ) : (
               <div className="delivery-bar-text success">
-                🎉 You have unlocked <strong>FREE Delivery</strong>!
+                You have unlocked <strong>FREE Delivery</strong>!
               </div>
             )}
             <div className="progress-bar-track">
@@ -113,7 +114,9 @@ export default function CartDrawer() {
         <div className="drawer-body">
           {cart.length === 0 ? (
             <div className="cart-empty-state">
-              <div className="empty-cart-icon">🥤</div>
+              <div className="empty-cart-icon">
+                <CupSoda size={48} color="#FF5722" aria-hidden="true" />
+              </div>
               <h4>Your bag is thirsty!</h4>
               <p>Explore our beverage catalog to discover refreshing cold brews, fruit coolers, and shakes.</p>
               <button 

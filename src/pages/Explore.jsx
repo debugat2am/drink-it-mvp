@@ -238,7 +238,7 @@ function ExploreCatalog({ catalogKey }) {
                 <option value="all">Any Occasion / Mood</option>
                 {OCCASIONS.map((occ) => (
                   <option key={occ.id} value={occ.id}>
-                    {occ.emoji} {occ.label}
+                    {occ.label}
                   </option>
                 ))}
               </select>
@@ -389,7 +389,9 @@ function ExploreCatalog({ catalogKey }) {
               </div>
             ) : (
               <div className="catalog-empty-card">
-                <div className="empty-catalog-icon">🔍</div>
+                <div className="empty-catalog-icon">
+                  <Search size={45} color="#64748B" aria-hidden="true" />
+                </div>
                 <h3>No beverages matched your filters</h3>
                 <p>
                   Try clearing your search term, adjusting your price slider, or selecting "All Drinks".

@@ -43,7 +43,9 @@ export default function Favorites() {
           </div>
         ) : (
           <div className="empty-favorites-card">
-            <div className="empty-fav-icon">❤️</div>
+            <div className="empty-fav-icon">
+              <Heart size={48} color="#EF4444" aria-hidden="true" />
+            </div>
             <h3>No favorites saved yet</h3>
             <p>
               Tap the heart icon on any beverage card to save your favorite cold brews, lemonades, and matcha for quick access.

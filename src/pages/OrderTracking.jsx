@@ -91,7 +91,9 @@ export default function OrderTracking() {
     return (
       <div className="container" style={{ padding: '80px 16px', textAlign: 'center' }}>
         <div className="empty-cart-card" style={{ maxWidth: '480px', margin: '0 auto' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '12px' }}>📦</div>
+          <div style={{ marginBottom: '12px' }}>
+            <Package size={48} color="#FF5722" aria-hidden="true" />
+          </div>
           <h2>{orderId ? 'Order Not Found' : 'No Active Orders Found'}</h2>
           <p style={{ color: '#64748B', marginBottom: '20px' }}>
             {orderId
@@ -244,7 +246,7 @@ export default function OrderTracking() {
               <h4 className="courier-heading">Delivery Courier</h4>
               <div className="courier-profile-row">
                 <div className="courier-avatar">
-                  🚴
+                  <Bike size={22} color="#FF5722" aria-hidden="true" />
                 </div>
                 <div className="courier-info">
                   <div className="courier-name">

@@ -5,7 +5,8 @@ import {
   Clock,
   MapPin,
   ArrowRight,
-  Repeat
+  Repeat,
+  Package
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import ImageWithFallback from '../components/ImageWithFallback';
@@ -46,7 +47,9 @@ export default function Orders() {
 
         {orders.length === 0 ? (
           <div className="empty-cart-card">
-            <div style={{ fontSize: '3rem', marginBottom: '12px' }}>📦</div>
+            <div style={{ marginBottom: '12px' }}>
+              <Package size={48} color="#FF5722" aria-hidden="true" />
+            </div>
             <h2>No orders yet</h2>
             <p>
               When you place demo orders, they will appear here with live simulated stage tracking.

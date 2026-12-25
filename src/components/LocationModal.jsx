@@ -124,7 +124,7 @@ export default function LocationModal() {
         </div>
 
         <div className="modal-footer-note">
-          <span>📍 <strong>Hyper-Local Delivery:</strong> Drink It pairs you with the closest beverage hubs within 1.5km to preserve optimal drink temperature and carbonation fizz.</span>
+          <span><strong>Hyper-Local Delivery:</strong> Drink It pairs you with the closest beverage hubs within 1.5km to preserve optimal drink temperature and carbonation fizz.</span>
         </div>
       </div>
     </div>
