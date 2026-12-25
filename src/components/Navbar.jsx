@@ -30,10 +30,12 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
 
-  // Close the menu whenever the page changes, including with the Back button
-  const [menuLocationKey, setMenuLocationKey] = useState(location.key);
-  if (menuLocationKey !== location.key) {
-    setMenuLocationKey(location.key);
+  // Close the menu whenever the page changes, including with the Back button.
+  // Pages reached by editing the address all share one key, so add the address.
+  const pageAddress = location.key + location.pathname + location.search;
+  const [menuAddress, setMenuAddress] = useState(pageAddress);
+  if (menuAddress !== pageAddress) {
+    setMenuAddress(pageAddress);
     setMobileMenuOpen(false);
   }
 

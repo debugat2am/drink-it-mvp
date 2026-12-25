@@ -73,11 +73,13 @@ it('follows an address typed again after a reset', async () => {
   const user = userEvent.setup();
   await user.click(screen.getByRole('button', { name: 'Open filter settings' }));
   await waitFor(() => expect(window.history.state?.isPopup).toBe(true));
+  // The phone menu closes once the app has seen the new address, so use it to
+  // tell when the reset has finished
+  await user.click(screen.getByRole('button', { name: 'Toggle navigation menu' }));
   await user.click(screen.getByRole('button', { name: 'Reset' }));
-  await waitFor(() => expect(window.location.hash).toBe('#/explore'));
-  await waitFor(() => expect(activeCategory()).toContain('All Drinks'));
-  // Let the page settle, as it would before anyone could type an address
-  await new Promise((resolve) => setTimeout(resolve, 100));
+  await waitFor(() => expect(document.querySelector('.mobile-drawer-menu')).toBeNull());
+  expect(window.location.hash).toBe('#/explore');
+  expect(activeCategory()).toContain('All Drinks');
 
   editAddress('/explore?category=tea');
   await waitFor(() => expect(activeCategory()).toContain('Tea'));
@@ -85,4 +87,19 @@ it('follows an address typed again after a reset', async () => {
   // Going back to the reset page shows every drink again
   window.history.back();
   await waitFor(() => expect(activeCategory()).toContain('All Drinks'));
+});
+
+it('closes the phone menu when the address is edited by hand', async () => {
+  window.history.replaceState(null, '', '#/explore?category=tea');
+  render(<App />);
+  const user = userEvent.setup();
+  const menu = () => document.querySelector('.mobile-drawer-menu');
+
+  for (const address of ['/explore?category=juices', '/favorites']) {
+    await user.click(document.querySelector('.mobile-hamburger-btn'));
+    expect(menu()).not.toBeNull();
+    window.history.pushState(null, '', `#${address}`);
+    window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+    await waitFor(() => expect(menu()).toBeNull());
+  }
 });
