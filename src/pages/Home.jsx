@@ -351,7 +351,7 @@ export default function Home() {
               <span className="prototype-badge" style={{ background: '#4F46E5', color: '#FFFFFF' }}>
                 FFE Entrepreneurship Program 2026
               </span>
-              <span style={{ fontSize: '0.8rem', color: '#64748B' }}>
+              <span style={{ fontSize: '0.8rem', color: '#CBD5E1' }}>
                 Founder Prototype Brief • Assignment 3 Submission
               </span>
             </div>

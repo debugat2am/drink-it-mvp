@@ -221,7 +221,7 @@ export default function Checkout() {
                     <MapPin size={18} color="#FF5722" />
                     <div>
                       <strong>{currentLocation.name}</strong>
-                      <div style={{ fontSize: '0.78rem', color: '#64748B' }}>
+                      <div style={{ fontSize: '0.78rem', color: '#475569' }}>
                         Type: {currentLocation.type} • Distance: {currentLocation.distance}
                       </div>
                     </div>
